@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Cut Landscaping &amp; Lawn Care | Greenville &amp; Upstate SC</title>
+<meta name="description" content="Lawn care, landscaping and hardscaping for homes and businesses across Greenville, Greer, Taylors, Easley, Spartanburg and the Upstate. Free estimates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#14301a; --pine-2:#1d4224; --leaf:#4f9a2c; --leaf-2:#6bbd3b;
+  --gold:#c08a2a; --gold-2:#e0ad4a; --cream:#f6f3ea; --paper:#fbfaf6;
+  --ink:#16201a; --muted:#5d6a60; --line:#e3dfd2;
+  --r:18px; --display:'Barlow Condensed',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:.95rem;display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;padding:.95rem 1.4rem;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:0;font-family:var(--body);font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1b1406;box-shadow:0 8px 24px -8px rgba(192,138,42,.7)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.btn-pine{background:var(--pine);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(20,48,26,.96);box-shadow:0 6px 30px -12px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:1rem}
+.brand img{height:58px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.links{display:flex;gap:1.8rem;color:#fff;font-weight:600;font-size:.95rem}
+.links a{opacity:.85}.links a:hover{opacity:1;color:var(--gold-2)}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.phone{color:#fff;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.phone svg{width:18px;color:var(--gold-2)}
+@media(max-width:960px){.links,.phone{display:none}.brand img{height:48px}}
+@media(max-width:760px){.nav-cta{display:none}.demo-flag{left:auto;right:.6rem;transform:none;font-size:.62rem;top:.6rem;border-radius:8px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/b0f94b.jpg) center 38%/cover;transform:scale(1.08);animation:drift 18s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,11,.82) 0%,rgba(8,22,11,.45) 45%,rgba(8,22,11,0) 75%),linear-gradient(180deg,rgba(10,25,13,.6) 0%,rgba(10,25,13,.1) 35%,rgba(10,25,13,.8) 100%)}
+.hero-in{position:relative;z-index:2;padding:150px 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:end}
+.hero h1{font-size:clamp(3.4rem,8.5vw,7.4rem);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:1.2rem;max-width:34ch;margin:1.3rem 0 2rem;color:#e9efe7}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.quick{background:rgba(251,250,246,.97);color:var(--ink);border-radius:var(--r);padding:1.6rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.quick h3{font-size:1.7rem;color:var(--pine)}
+.quick p{color:var(--muted);font-size:.92rem;margin:.3rem 0 1rem}
+.quick label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.quick input,.quick select{width:100%;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;margin:.3rem 0 .8rem;background:#fff}
+.quick .btn{width:100%;justify-content:center}
+.trust{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.18)}
+.trust ul{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;padding:1.2rem 0 1.6rem;font-weight:600;font-size:.95rem;color:#dfe8dc}
+.trust li{display:flex;align-items:center;gap:.5rem}
+.trust svg{width:18px;color:var(--leaf-2)}
+@media(max-width:960px){.hero-in{grid-template-columns:1fr;padding-top:130px}.quick{display:none}}
+
+/* sections */
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.head h2{font-size:clamp(2.6rem,5.5vw,4.4rem);color:var(--pine);margin-top:.6rem;max-width:16ch}
+.head p{max-width:42ch;color:var(--muted)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.1rem}
+.svc{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;color:#fff;isolation:isolate;display:flex;align-items:end;padding:1.5rem}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(8,22,11,.88))}
+.svc:hover img{transform:scale(1.06)}
+.svc h3{font-size:2rem}
+.svc p{font-size:.92rem;color:#dbe5d8;max-width:34ch;margin-top:.3rem}
+.svc .tag{position:absolute;top:1rem;left:1rem;background:var(--gold);color:#1b1406;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:6px}
+.s1{grid-column:span 7;min-height:420px}.s2{grid-column:span 5;min-height:420px}
+.s3,.s4,.s5{grid-column:span 4}
+.s6{grid-column:span 6}.s7{grid-column:span 6}
+@media(max-width:860px){.svc-grid>*{grid-column:span 12!important;min-height:280px!important}}
+
+/* before after */
+.ba{background:var(--pine);color:#fff}
+.ba .head h2{color:#fff}.ba .head p{color:#b9c9b9}
+.compare{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;user-select:none;cursor:ew-resize;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.compare .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--pine);display:grid;place-items:center;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.compare .lbl{position:absolute;bottom:1rem;font-family:var(--display);font-weight:700;letter-spacing:.12em;background:rgba(0,0,0,.55);padding:.35rem .8rem;border-radius:6px}
+.compare .l{left:1rem}.compare .r{right:1rem}
+.note{font-size:.85rem;color:#b9c9b9;margin-top:1rem;font-style:italic}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2rem}
+.step b{font-family:var(--display);font-size:3.6rem;color:var(--gold);line-height:1}
+.step h3{font-size:1.7rem;color:var(--pine);margin:.5rem 0}
+.step p{color:var(--muted)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* latest job */
+#work,#team{scroll-margin-top:120px}
+.job{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.job figure{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.job .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.job img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.job figure:hover img{transform:scale(1.04)}
+.job figcaption{position:absolute;left:.7rem;bottom:.7rem;background:rgba(10,25,13,.75);color:#fff;font-size:.78rem;font-weight:600;padding:.25rem .6rem;border-radius:6px}
+@media(max-width:860px){.job{grid-template-columns:1fr 1fr;gap:.7rem}.job .big{aspect-ratio:4/5}}
+
+/* gallery */
+.gal{columns:4 240px;column-gap:1rem}
+.gal figure{break-inside:avoid;margin-bottom:1rem;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative}
+.gal img{width:100%;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:.7rem;bottom:.7rem;background:rgba(10,25,13,.75);color:#fff;font-size:.78rem;font-weight:600;padding:.25rem .6rem;border-radius:6px}
+.lightbox{position:fixed;inset:0;background:rgba(5,12,7,.94);display:none;place-items:center;z-index:100;padding:4vh 4vw}
+.lightbox.on{display:grid}
+.lightbox img{max-height:90vh;border-radius:12px}
+
+/* reviews */
+.reviews{background:var(--cream)}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rv{background:#fff;border-radius:var(--r);padding:1.8rem;border:2px dashed #d8d1bd}
+.stars{color:var(--gold);letter-spacing:.15em;font-size:1.1rem}
+.rv p{margin:.8rem 0 1.2rem;color:var(--muted)}
+.rv small{font-weight:700}
+@media(max-width:860px){.rv-grid{grid-template-columns:1fr}}
+
+/* area */
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.towns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.towns a{border:1.5px solid var(--line);background:#fff;padding:.55rem 1rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:.2s}
+.towns a:hover{border-color:var(--leaf);color:var(--leaf)}
+.map{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:saturate(.85)}
+@media(max-width:860px){.area-grid{grid-template-columns:1fr}}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.mate{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mate .ph{aspect-ratio:1;background:linear-gradient(135deg,var(--pine-2),var(--pine));display:grid;place-items:center;color:rgba(255,255,255,.35);font-family:var(--display);font-size:4rem;position:relative}
+.mate .ph span{position:absolute;bottom:.6rem;font-family:var(--body);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.mate div.t{padding:1.2rem 1.3rem 1.5rem}
+.mate h3{font-size:1.5rem;color:var(--pine)}
+.mate small{color:var(--gold);font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.08em}
+.mate p{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+@media(max-width:960px){.team-grid{grid-template-columns:1fr 1fr}}
+
+/* estimate */
+.est{background:linear-gradient(180deg,var(--pine),#0d2111);color:#fff}
+.est-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.est h2{font-size:clamp(2.8rem,6vw,4.8rem)}
+.est .info{margin-top:2rem;display:grid;gap:1.1rem}
+.est .info a,.est .info div{display:flex;gap:.8rem;align-items:center;font-weight:600}
+.est .info svg{width:22px;color:var(--gold-2);flex:none}
+form.big{background:var(--paper);color:var(--ink);border-radius:22px;padding:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}
+form.big .full{grid-column:1/-1}
+form.big label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:.3rem}
+form.big input,form.big textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+form.big input:focus,form.big textarea:focus{outline:2px solid var(--leaf);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips input{display:none}
+.chips label{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600;color:var(--ink);border:1.5px solid var(--line);background:#fff;padding:.5rem .9rem;border-radius:999px;cursor:pointer;margin:0}
+.chips input:checked+label{background:var(--pine);color:#fff;border-color:var(--pine)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:1.1rem;text-align:center;color:var(--muted);font-size:.9rem;background:#fff}
+form.big .btn{grid-column:1/-1;justify-content:center;font-size:1.05rem}
+.sent{grid-column:1/-1;text-align:center;font-weight:700;color:var(--leaf);display:none}
+@media(max-width:860px){.est-grid{grid-template-columns:1fr}form.big{grid-template-columns:1fr}}
+
+footer{background:#0a1a0d;color:#a8b8a9;padding:60px 0 110px;font-size:.92rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-family:var(--display);text-transform:uppercase;font-size:1.2rem;letter-spacing:.06em;margin-bottom:.8rem}
+footer li{list-style:none;margin:.35rem 0}
+footer img{height:70px;width:auto;margin-bottom:1rem}
+.partner{margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid #1e3322;font-size:.85rem}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr 1fr}}
+
+/* mobile bar */
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:60;display:none;grid-template-columns:1fr 1fr 1.3fr;gap:.5rem;padding:.6rem;background:rgba(10,26,13,.97)}
+.mbar a{display:flex;justify-content:center;align-items:center;gap:.4rem;padding:.85rem .4rem;border-radius:12px;font-weight:700;color:#fff;background:#1f4126;font-size:.92rem}
+.mbar a.g{background:var(--gold);color:#1b1406}
+@media(max-width:760px){.mbar{display:grid}}
+
+/* reveal */
+.rv-in{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv-in.on{opacity:1;transform:none}
+
+/* redesign notes drawer */
+.notes-btn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;background:#fff;color:var(--pine);border:2px solid var(--gold);font-weight:800;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);cursor:pointer;font-family:var(--body)}
+@media(max-width:760px){.notes-btn{bottom:5.2rem}}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100vw);background:#fff;z-index:90;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.drawer header{position:sticky;background:var(--pine);color:#fff;padding:1.4rem 1.6rem;display:flex;justify-content:space-between;align-items:center}
+.drawer header h3{font-size:1.8rem}
+.drawer header button{background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+.drawer .body{padding:1.4rem 1.6rem 3rem}
+.drawer h4{font-family:var(--display);text-transform:uppercase;font-size:1.35rem;color:var(--pine);margin:1.6rem 0 .6rem}
+.fix{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.7rem;font-size:.9rem}
+.fix .was{color:#a2412b;font-weight:600}
+.fix .now{color:var(--pine);font-weight:600;margin-top:.25rem}
+.fix .now::before{content:"→ "}
+.idea{display:flex;gap:.8rem;margin-bottom:.9rem;font-size:.9rem}
+.idea b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1406;display:grid;place-items:center;font-size:.8rem}
+.idea strong{display:block;color:var(--ink)}
+.idea span{color:var(--muted)}
+.demo-flag{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:70;background:var(--gold);color:#1b1406;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .8rem;border-radius:0 0 8px 8px}
+</style>
+</head>
+<body>
+
+<div class="demo-flag">Concept redesign — not the live site</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="Prime Cut Landscaping & Lawn Care"></a>
+    <nav class="links">
+      <a href="#services">Services</a><a href="#work">Our Work</a><a href="#area">Service Area</a><a href="#team">About</a><a href="#estimate">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="phone" href="tel:8644109787"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>864-410-9787</a>
+      <a class="btn btn-gold" href="#estimate">Free Estimate</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow" style="color:var(--gold-2)">Greenville · Greer · Spartanburg · Upstate SC</div>
+      <h1 style="margin-top:1rem">The yard the<br>whole street<br><em>notices.</em></h1>
+      <p class="lede">Weekly lawn care, landscaping and hardscaping for homes and businesses across the Upstate, with a locally owned crew that takes pride in every stripe.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#estimate">Get my free estimate
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+    </div>
+    <form class="quick" onsubmit="event.preventDefault();location.hash='estimate'">
+      <h3>Quick quote</h3>
+      <p>Tell us what you need. We'll reply with a free estimate.</p>
+      <label>Service</label>
+      <select><option>Weekly lawn care</option><option>Landscape design</option><option>Mulching</option><option>Seasonal cleanup</option><option>Driveway extension</option><option>Hauling</option><option>Gutter cleaning</option></select>
+      <label>Phone</label>
+      <input type="tel" placeholder="(864) 555-0123">
+      <button class="btn btn-pine">Continue</button>
+    </form>
+  </div>
+  <div class="trust">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Locally owned &amp; operated</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Residential &amp; commercial</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Free estimates</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Mon–Fri · 7:30 AM – 5:30 PM</li>
+    </ul>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head rv-in">
+      <div><div class="eyebrow">What we do</div><h2>Everything outside, handled.</h2></div>
+      <p>From weekly mowing to a brand-new driveway extension, one crew and one phone number cover the whole property.</p>
+    </div>
+    <div class="svc-grid">
+      <a href="#estimate" class="svc s1 rv-in"><img src="img/b0f94b.jpg" alt="Freshly striped lawn" loading="lazy"><div><h3>Lawn Care</h3><p>Mowing, edging, trimming and blowing, on a schedule that keeps the stripes sharp all season.</p></div></a>
+      <a href="#estimate" class="svc s2 rv-in"><img src="img/7d809b.jpg" alt="New landscape beds at a modern farmhouse" loading="lazy"><div><h3>Landscape Design</h3><p>New beds, shrubs and plantings planned around how you use your yard.</p></div></a>
+      <a href="#estimate" class="svc s3 rv-in"><img src="img/a38118.jpg" alt="Fresh black mulch beds" loading="lazy"><div><h3>Mulching</h3><p>Crisp edges and a fresh layer that makes the whole house pop.</p></div></a>
+      <a href="#estimate" class="svc s4 rv-in"><img src="img/9628b6.jpg" alt="Raking fall leaves" loading="lazy"><div><h3>Seasonal Cleanup</h3><p>Spring and fall cleanups, leaves, debris and beds reset.</p></div></a>
+      <a href="#estimate" class="svc s5 rv-in"><img src="img/209973.jpg" alt="Dump trailer hauling" loading="lazy"><div><h3>Hauling</h3><p>Mulch, stone and material delivery, plus debris haul-off.</p></div></a>
+      <a href="#estimate" class="svc s6 rv-in"><img src="img/aacc8a.jpg" alt="Graded area ready for a driveway extension" loading="lazy"><div><h3>Driveway Extensions</h3><p>More room to park, graded and built to last.</p></div></a>
+      <a href="#estimate" class="svc s7 rv-in"><img src="img/1ab84f.jpg" alt="Crew member trimming at a home" loading="lazy"><div><h3>Gutter Cleaning</h3><p>Clear gutters and downspouts so water goes where it should.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <div class="head rv-in">
+      <div><div class="eyebrow">Before &amp; after</div><h2>Drag to see the difference.</h2></div>
+      <p>Nothing sells a landscaper like a side-by-side. Every finished job becomes proof on the site.</p>
+    </div>
+    <div class="compare rv-in" id="cmp">
+      <img src="img/aacc8a.jpg" alt="Before">
+      <img class="after" src="img/fe1c7b.jpg" alt="After">
+      <div class="bar"><div class="knob">⟷</div></div>
+      <span class="lbl l">BEFORE</span><span class="lbl r">AFTER</span>
+    </div>
+    <p class="note">Demo pairing: these two photos are from different properties. On the real site this slider would use a true before &amp; after of the same yard.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv-in"><div><div class="eyebrow">How it works</div><h2>Three steps to a better yard.</h2></div></div>
+    <div class="steps">
+      <div class="step rv-in"><b>01</b><h3>Request a quote</h3><p>Call, text or send the form with a few photos. Takes about a minute.</p></div>
+      <div class="step rv-in"><b>02</b><h3>Free walkthrough</h3><p>We look at the property and give you a clear, no-pressure estimate.</p></div>
+      <div class="step rv-in"><b>03</b><h3>We get to work</h3><p>Your crew shows up on schedule and leaves it cleaner than they found it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv-in">
+      <div><div class="eyebrow">More work</div><h2>Real yards. Real crew.</h2></div>
+      <p>Every photo here is a Prime Cut job. Click any one to see it full size.</p>
+    </div>
+    <div class="gal" id="gal">
+      <figure><img src="img/7d809b.jpg" loading="lazy" alt=""><figcaption>New beds &amp; plantings</figcaption></figure>
+      <figure><img src="img/a8222f.jpg" loading="lazy" alt=""><figcaption>Landscape install</figcaption></figure>
+      <figure><img src="img/fe1c7b.jpg" loading="lazy" alt=""><figcaption>Curb appeal refresh</figcaption></figure>
+      <figure><img src="img/8a09e9.jpg" loading="lazy" alt=""><figcaption>Lawn + river rock</figcaption></figure>
+      <figure><img src="img/12fd52.jpg" loading="lazy" alt=""><figcaption>Stepping stones &amp; gravel</figcaption></figure>
+      <figure><img src="img/292415.jpg" loading="lazy" alt=""><figcaption>Fire pit patio</figcaption></figure>
+      <figure><img src="img/3de3aa.jpg" loading="lazy" alt=""><figcaption>Sharp edging</figcaption></figure>
+      <figure><img src="img/99d12b.jpg" loading="lazy" alt=""><figcaption>Side-yard makeover</figcaption></figure>
+      <figure><img src="img/ee0650.jpg" loading="lazy" alt=""><figcaption>Beds &amp; mowing</figcaption></figure>
+      <figure><img src="img/633289.jpg" loading="lazy" alt=""><figcaption>Drainage rock</figcaption></figure>
+      <figure><img src="img/b51381.jpg" loading="lazy" alt=""><figcaption>Crew on site</figcaption></figure>
+      <figure><img src="img/d50a0e.jpg" loading="lazy" alt=""><figcaption>Weekly mow</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="head rv-in">
+      <div><div class="eyebrow">Reviews</div><h2>What neighbors say.</h2></div>
+      <p>Placeholder cards: on the live build these would pull Prime Cut's real Google reviews.</p>
+    </div>
+    <div class="rv-grid">
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>“Your customer's real Google review goes here: the crew, the result, how easy it was.”</p><small>— Customer name, Greenville</small></div>
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>“Second review. Short, specific quotes about showing up on time and leaving it clean sell best.”</p><small>— Customer name, Greer</small></div>
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>“Third review. Ideally one from a commercial property to back up the commercial claim.”</p><small>— Customer name, Taylors</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap area-grid">
+    <div class="rv-in">
+      <div class="eyebrow">Service area</div>
+      <h2 style="font-size:clamp(2.6rem,5vw,4.2rem);color:var(--pine);margin-top:.6rem">Proudly serving the Upstate.</h2>
+      <p style="color:var(--muted);margin-top:1rem;max-width:44ch">Based in the Greenville area and running routes across Greenville and Spartanburg counties. Don't see your town? Ask us. Odds are we're already nearby.</p>
+      <div class="towns">
+        <a href="#estimate">Greenville</a><a href="#estimate">Greer</a><a href="#estimate">Taylors</a><a href="#estimate">Five Forks</a><a href="#estimate">Travelers Rest</a><a href="#estimate">Easley</a><a href="#estimate">Spartanburg</a><a href="#estimate">Inman</a><a href="#estimate">Landrum</a>
+      </div>
+    </div>
+    <div class="map rv-in"><iframe loading="lazy" title="Service area map" src="https://www.openstreetmap.org/export/embed.html?bbox=-82.65%2C34.72%2C-81.85%2C35.17&amp;layer=mapnik"></iframe></div>
+  </div>
+</section>
+
+<section id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv-in"><div><div class="eyebrow">Meet the crew</div><h2>Young crew. Old-school work ethic.</h2></div></div>
+    <div class="team-grid">
+      <div class="mate rv-in"><div class="ph">SH<span>Headshot goes here</span></div><div class="t"><small>Owner &amp; Operator</small><h3>Sam Hannah</h3><p>A young pro with a real passion for the outdoors, building yards clients are proud of.</p></div></div>
+      <div class="mate rv-in"><div class="ph">C&amp;E<span>Crew photo goes here</span></div><div class="t"><small>Lawn Maintenance Crew</small><h3>Chase &amp; Eli</h3><p>Run day-to-day lawn care with a focus on quality and consistency, yard after yard.</p></div></div>
+      <div class="mate rv-in"><div class="ph">GG<span>Headshot goes here</span></div><div class="t"><small>Marketing &amp; Media</small><h3>Grayce Gosnell</h3><p>Shares the work and keeps Prime Cut connected with the community.</p></div></div>
+      <div class="mate rv-in"><div class="ph">🐾<span>Photo of Drake goes here</span></div><div class="t"><small>Business Mascot</small><h3>Drake</h3><p>Loyal Cocker Spaniel and official morale officer of the whole team.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="est" id="estimate">
+  <div class="wrap est-grid">
+    <div class="rv-in">
+      <div class="eyebrow" style="color:var(--gold-2)">Free estimate</div>
+      <h2 style="margin-top:.8rem">Let's make your yard the best on the block.</h2>
+      <p style="color:#c3d2c3;margin-top:1rem;max-width:40ch">Send a few details and photos and we'll get back to you with a free estimate.</p>
+      <div class="info">
+        <a href="tel:8644109787"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>864-410-9787 · call or text</a>
+        <a href="mailto:primecutlandscapingandlawncare@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>primecutlandscapingandlawncare@gmail.com</a>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Monday – Friday · 7:30 AM – 5:30 PM</div>
+      </div>
+    </div>
+    <form class="big rv-in" id="estForm">
+      <div><label>First name</label><input required placeholder="Jordan"></div>
+      <div><label>Last name</label><input placeholder="Smith"></div>
+      <div><label>Phone *</label><input type="tel" required placeholder="(864) 555-0123"></div>
+      <div><label>Email</label><input type="email" placeholder="you@email.com"></div>
+      <div class="full"><label>Property address</label><input placeholder="Street, city"></div>
+      <div class="full"><label>What do you need?</label>
+        <div class="chips">
+          <input type="checkbox" id="c1"><label for="c1">Lawn care</label>
+          <input type="checkbox" id="c2"><label for="c2">Landscape design</label>
+          <input type="checkbox" id="c3"><label for="c3">Mulch</label>
+          <input type="checkbox" id="c4"><label for="c4">Cleanup</label>
+          <input type="checkbox" id="c5"><label for="c5">Hauling</label>
+          <input type="checkbox" id="c6"><label for="c6">Driveway extension</label>
+          <input type="checkbox" id="c7"><label for="c7">Gutters</label>
+        </div></div>
+      <div class="full"><label>Photos of the yard (optional)</label><div class="drop">📷 Tap to add photos. Helps us quote faster</div></div>
+      <div class="full"><label>Anything else?</label><textarea rows="3" placeholder="Lot size, timeline, gate codes, dogs in the yard…"></textarea></div>
+      <button class="btn btn-gold">Send my request</button>
+      <div class="sent" id="sent">Demo only: on the live site this would go straight to Sam's phone and inbox.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><img src="img/logo.png" alt="Prime Cut"><p>Landscaping, hardscaping and lawn care for residential and commercial properties across Upstate South Carolina.</p></div>
+      <div><h4>Services</h4><ul><li>Lawn Care</li><li>Landscape Design</li><li>Mulching</li><li>Seasonal Cleanup</li><li>Hauling</li><li>Driveway Extensions</li><li>Gutter Cleaning</li></ul></div>
+      <div><h4>Areas</h4><ul><li>Greenville</li><li>Greer</li><li>Taylors</li><li>Easley</li><li>Spartanburg</li><li>+ surrounding</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:8644109787">864-410-9787</a></li><li>Mon–Fri 7:30–5:30</li><li><a href="#estimate">Free estimate →</a></li></ul></div>
+    </div>
+    <div class="partner">Trusted local partner: <strong style="color:#fff">Clean Slate Pressure Washing</strong>: driveways, siding, roofs and patios. Ask us for an intro.</div>
+  </div>
+</footer>
+
+<nav class="mbar">
+  <a href="tel:8644109787">📞 Call</a>
+  <a href="sms:8644109787">💬 Text</a>
+  <a class="g" href="#estimate">Free Estimate</a>
+</nav>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<button class="notes-btn" id="notesBtn">✦ What changed &amp; what's next</button>
+<aside class="drawer" id="drawer">
+  <header><h3>Redesign notes</h3><button id="closeNotes" aria-label="Close">×</button></header>
+  <div class="body">
+    <p style="color:var(--muted);font-size:.92rem">What this concept fixes on the current site, and what else Prime Cut could add.</p>
+
+    <h4>Fixed in this concept</h4>
+    <div class="fix"><div class="was">Every page's browser title ends in "| My Site" (Wix default).</div><div class="now">Real titles + meta description with "Greenville &amp; Upstate SC" so Google knows where they work.</div></div>
+    <div class="fix"><div class="was">Homepage opens on a giant logo in a grey box, with no photo of their work.</div><div class="now">Full-bleed hero of their own striped lawn, a clear headline and two buttons.</div></div>
+    <div class="fix"><div class="was">No phone or "get a quote" until you scroll to the very bottom.</div><div class="now">Phone + Free Estimate in a sticky header, a quick-quote card in the hero, and a Call / Text / Estimate bar on phones.</div></div>
+    <div class="fix"><div class="was">Services page is one paragraph. Homepage services are a plain list.</div><div class="now">7 service cards, each with a real job photo and a one-line pitch.</div></div>
+    <div class="fix"><div class="was">Gallery loads blurry and has no captions.</div><div class="now">Sharp masonry grid with captions and a click-to-enlarge lightbox.</div></div>
+    <div class="fix"><div class="was">Contact form asks only for name, phone and message.</div><div class="now">Address, service checkboxes and photo upload, so Sam can quote without a callback.</div></div>
+    <div class="fix"><div class="was">The partner's personal email is printed on the homepage, above Prime Cut's own contact info.</div><div class="now">Partner moved to a one-line footer mention.</div></div>
+    <div class="fix"><div class="was">Template URLs: /services-9, /projects-7, /general-5, /team-1.</div><div class="now">Clean URLs: /services, /our-work, /service-area, /about.</div></div>
+    <div class="fix"><div class="was">No reviews anywhere on the site.</div><div class="now">Review section ready for their Google reviews.</div></div>
+
+    <h4>What they could add next</h4>
+    <div class="idea"><b>1</b><div><strong>Video hero loop</strong><span>A 10–15s drone + stripes reel autoplaying behind the headline. The biggest single upgrade in perceived quality.</span></div></div>
+    <div class="idea"><b>2</b><div><strong>Real before &amp; afters</strong><span>Shoot the same angle before and after each job. Drops straight into the slider.</span></div></div>
+    <div class="idea"><b>3</b><div><strong>A page for each town</strong><span>"Lawn care in Greer, SC" and so on. Nine towns, nine pages that rank on Google.</span></div></div>
+    <div class="idea"><b>4</b><div><strong>Google reviews widget</strong><span>Live star rating + recent reviews, plus a QR card the crew leaves after each job.</span></div></div>
+    <div class="idea"><b>5</b><div><strong>Seasonal plans</strong><span>Weekly / bi-weekly mowing plans and spring/fall cleanup packages. Recurring revenue, easy to sell online.</span></div></div>
+    <div class="idea"><b>6</b><div><strong>Crew headshots + Drake</strong><span>Real faces build trust fast. Drake on the About page is a free brand mascot.</span></div></div>
+    <div class="idea"><b>7</b><div><strong>Commercial section</strong><span>They claim commercial work but show none. One page with HOA / storefront jobs opens a bigger market.</span></div></div>
+    <div class="idea"><b>8</b><div><strong>Instagram / Facebook feed</strong><span>Grayce's posts auto-showing on the site keeps it fresh without editing pages.</span></div></div>
+    <div class="idea"><b>9</b><div><strong>Text-to-quote + instant alerts</strong><span>Form submissions texted to Sam's phone the moment they come in.</span></div></div>
+  </div>
+</aside>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv-in').forEach(el=>io.observe(el));
+// compare slider
+const cmp=document.getElementById('cmp');let drag=false;
+const setPos=x=>{const r=cmp.getBoundingClientRect();cmp.style.setProperty('--pos',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')};
+cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);setPos(e.clientX)});
+cmp.addEventListener('pointermove',e=>drag&&setPos(e.clientX));
+cmp.addEventListener('pointerup',()=>drag=false);
+// lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('#gal img,.job img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+// form
+document.getElementById('estForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+// notes drawer
+const dr=document.getElementById('drawer');
+document.getElementById('notesBtn').onclick=()=>dr.classList.add('on');
+document.getElementById('closeNotes').onclick=()=>dr.classList.remove('on');
+</script>
+</body>
+</html>
