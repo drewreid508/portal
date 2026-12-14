@@ -176,6 +176,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .mf .sp{flex:1}
 .fld{display:flex;flex-direction:column;gap:5px}
 .fld.w{grid-column:1/-1}
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
 .fld label{font-size:13px;color:var(--mute);font-weight:500}
 .fld input,.fld select,.fld textarea{padding:9px 11px;background:var(--p2);border:1px solid var(--line);border-radius:8px;font-size:16px;width:100%}
 .fld textarea{min-height:84px;resize:vertical}
@@ -556,6 +557,21 @@ const inclOf=c=>String(c.includes||'').split('\n').map(l=>l.trim()).filter(Boole
 const planOf=s=>{const B=[];for(const l of String(s||'').split('\n').map(x=>x.trim()).filter(Boolean)){if(/^#/.test(l)){B.push({t:l.replace(/^#+\s*/,''),g:{}});continue}if(!B.length)B.push({t:'',g:{}});const m=/^([A-Za-z]+):\s*(.*)$/.exec(l),k=m?m[1].toLowerCase():'what';(B[B.length-1].g[k]??=[]).push(m?m[2]:l)}return B};
 const sayHtml=a=>a?.length?`<div class="say">${a.map(x=>`<p>“${esc(x)}”</p>`).join('')}</div>`:'';
 const listHtml=(h,a)=>a?.length?`<h4>${h}</h4><ul class="pl">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+/* account info a client types in so we can request access. IDs and usernames only, never passwords. */
+const ACCT=[
+ ['Facebook',o=>`${o} sends you a request on Facebook. When it pops up, tap Approve.`,[['fb','Facebook Page link or Page ID','On your Page: About, then Page transparency'],['fbadmin','Do you have full control of the Page?','Yes, no, or who does'],['ad','Ad account ID, if you have one','The number next to your account name in Ads Manager']]],
+ ['Instagram',o=>`It needs to be a business account that's linked to your Facebook Page. If it isn't yet, ${o} will walk you through it.`,[['ig','Instagram username','@yourbusiness']]],
+ ['Website',(o,e)=>`On Wix: Settings, then Roles & Permissions, then Invite People. Invite ${e||`the email ${o} gives you`} as a Website Manager.`,[['web','Website address','yourbusiness.com'],['webwho','Who can get into the website now?','You, or the person who built it']]],
+ ['Google',(o,e)=>`On your Google profile: Business Profile settings, then People and access, then Add. Add ${e||`the email ${o} gives you`} as a Manager.`,[['gbp','Business name on Google, or the link','How it shows up on Google Maps']]]];
+const acctKey=id=>'508-accts-'+id;const acctGet=id=>{try{return JSON.parse(localStorage.getItem(acctKey(id))||'{}')}catch(e){return {}}};
+const acctPut=(id,o)=>{try{localStorage.setItem(acctKey(id),JSON.stringify(o))}catch(e){}};
+const acctForm=c=>{const st=set(),v=acctGet(c.id),o=esc(st.owner),n=ACCT.length;return `<h2 style="margin:24px 0 4px">Connect your accounts</h2><p class="mut" style="margin:0 0 12px">So ${o} can run your Facebook, Instagram and website. Fill in what you know and skip the rest. <b>Don't type any passwords.</b> ${o} never needs them.</p>
+ ${ACCT.map(([h,how,fs],i)=>`<details class="panel ad" ${i?'':'open'}><summary><span><b>${h}</b></span>${v.sent&&fs.some(f=>v[f[0]])?'<span class="pill good">Sent</span>':''}</summary><div class="fgrid2">${fs.map(([k,l,ph])=>`<div class="fld"><label for="ac-${k}">${esc(l)}</label><input id="ac-${k}" data-acct="${esc(c.id)}|${k}" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ah-${k}" value="${esc(v[k]??(k==='web'?c.website||'':''))}"><span class="mut small" id="ah-${k}">${esc(ph)}</span></div>`).join('')}</div><p class="mut small" style="margin:12px 0 0"><b>Next:</b> ${esc(how(st.owner,st.email))}</p></details>`).join('')}
+ <div class="row mt"><button class="btn pri" data-act="acctsend|${esc(c.id)}">Send to ${o}</button>${v.sent?'<span class="mut small">Sent. You can change it and send it again.</span>':''}</div>`};
+const ACCT_TAG='Account info';
+const acctPanel=id=>{const n=S.notes.filter(x=>x.clientId===id&&(x.text||'').startsWith(ACCT_TAG+'\n')).sort((a,b)=>a.createdAt<b.createdAt?1:-1)[0];
+ return `<section class="panel mt"><h2>Account info</h2>${n?`<p class="mut small">Sent ${new Date(n.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</p>${n.text.split('\n').slice(1).map(l=>{const i=l.indexOf(': ');return `<div class="rev"><span class="mut small">${esc(l.slice(0,i))}</span><br><b style="overflow-wrap:anywhere">${esc(l.slice(i+2))}</b></div>`}).join('')}`:'<p class="mut">Nothing sent yet. They fill this in under "Connect your accounts" on their page.</p>'}
+ <h4>How to get in</h4><ul class="pl"><li><b>Facebook and ads:</b> Meta Business Suite, Settings, then request access to their Page and ad account. They approve it.</li><li><b>Instagram:</b> comes through once it's a business account linked to their Page.</li><li><b>Website:</b> accept the Wix invite they send to your email.</li><li><b>Google:</b> accept the manager invite.</li></ul></section>`};
 const pickKey=c=>'508-ads-'+c.id;const pickedAds=c=>{try{return JSON.parse(localStorage.getItem(pickKey(c))||'[]')}catch(e){return []}};
 function filmPlan(c,edit){const ab=planOf(c.aboutPlan),ads=planOf(c.adIdeas),mo=planOf(c.monthPlan),pk=pickedAds(c);if(!ab.length&&!ads.length&&!mo.length)return '';
   const o=esc(set().owner),now=pd(TODAY).toLocaleDateString('en-US',{month:'long',year:'numeric'});
@@ -609,7 +625,7 @@ function clientView(id){
    <section class="panel"><h2>At a glance</h2><div class="stat3"><div><span>Balance due</span><b class="${bal?'late':''}">${money(bal)}</b></div><div><span>Next retainer</span><b>${nb?fd(nb):'—'}</b></div><div><span>Next shoot</span><b>${ns?fd(ns.date):'—'}</b></div><div><span>Videos in progress</span><b>${vids.filter(v=>v.stage!=='Published').length}</b></div><div><span>Published</span><b>${vids.filter(v=>v.stage==='Published').length}</b></div><div><span>Paid to date</span><b>${money(pay.reduce((s,p)=>s+num(p.amount),0))}</b></div></div>
    <h3 class="mt">Latest activity</h3>${(()=>{const a=[...S.activity.filter(x=>x.clientId===id),...S.notes.filter(n=>n.clientId===id).map(n=>({text:n.type+': '+n.text,at:n.createdAt}))].sort((x,y)=>(x.at<y.at?1:-1)).slice(0,6);return a.length?`<ul class="brief">${a.map(x=>`<li><span class="dot">${ic('ok')}</span><div><b>${esc(String(x.text).slice(0,90))}</b><small>${esc(new Date(x.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</small></div><span></span></li>`).join('')}</ul>`:'<div class="empty">No activity yet.</div>'})()}
    <div class="row mt"><a class="btn sm" href="#portal" data-act="portalas|${id}">Preview their portal</a><button class="btn sm" data-act="report|${id}">Monthly report</button></div></section></div>`}
-  if(t==='plan')body=planTab(c);
+  if(t==='plan')body=planTab(c)+acctPanel(id);
   if(t==='film')body=`<div class="row" style="margin-bottom:6px"><span class="mut">${esc(c.contact?c.contact.split(' ')[0]:c.name)} sees this on their page. Ads they pick show up under Communication.</span><span class="sp1"></span><button class="btn sm" data-act="${ed('clients',id)}">Edit</button></div>${filmPlan(c,1)||'<div class="empty">Nothing planned yet. Add it under Edit: About You video, Ad ideas, Month by month.</div>'}`;
   if(t==='photos')body=photoTab(c);
   if(t==='videos')body=`<div class="ph" style="margin-bottom:12px">${newBtn('videos','Video',JSON.stringify({clientId:id}))}</div>`+vidTable(vids);
@@ -790,6 +806,7 @@ VIEWS.portal=()=>{
   <div class="grid mt"><section class="panel"><h2>Next filming days</h2>${shoots.length?shoots.map(e=>`<div class="rev"><b>${fd(e.date)}</b> ${pd(e.date).toLocaleDateString('en-US',{weekday:'long'})}${e.time?' · '+esc(e.time):''}<div class="mut small">${esc(e.title)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="mut">No filming days booked yet.</p>'}</section>
 </div>
   ${needs.length?`<section class="panel mt"><div class="ph"><h2>What ${esc(st.owner)} needs from you</h2><span class="mut small">${left?`${left} left`:'All set'}</span></div>${needsHtml(c)}<p class="src">Text any of this to ${esc(st.owner)}${st.phone?' at '+esc(st.phone):''}, or use the box at the bottom. Never send a password in writing.</p></section>`:''}
+  ${needs.length?acctForm(c):''}
   ${filmPlan(c)}
   ${inclOf(c).length?`<section class="panel mt"><h2>What you get every month</h2>${inclHtml(c)}</section>`:''}
   ${pics.length||inclOf(c).length?`<h2 style="margin:24px 0 10px">Photos (${pics.length})</h2>${pics.length?photoGrid(pics):'<div class="empty">Photos from your jobs will show up here.</div>'}`:''}
@@ -824,6 +841,7 @@ VIEWS.settings=()=>{const st=set();
 const pkgRow=p=>`<div class="pkgrow"><input aria-label="Package name" class="pk-n" value="${esc(p.name)}"><select aria-label="Type" class="pk-t">${opt(['Monthly','One-time'],p.type)}</select><input aria-label="Price" class="pk-p" inputmode="decimal" value="${esc(p.price)}"><input aria-label="Includes" class="pk-i" value="${esc(p.inc||'')}"><button class="btn sm ghost" data-act="rmpkg">✕</button></div>`;
 
 
+document.addEventListener('input',e=>{const k=e.target.dataset?.acct;if(!k)return;const [id,f]=k.split('|');acctPut(id,{...acctGet(id),[f]:e.target.value})});
 /* ---------- social posting: Instagram / Facebook / Google Business ---------- */
 const AUTO_PLAT=['Instagram','Facebook','Google Business'];
 const PKEY={Instagram:'instagram',Facebook:'facebook','Google Business':'google'};
@@ -1140,6 +1158,12 @@ document.addEventListener('click',async e=>{
     if(!admin){const {error}=await sb.rpc('submit_request',{note});if(error){toast(error.message,1);break}}else await put('notes',{clientId:p[0],type:'Client request',text:note,by:'Portal (entered by Drew)',done:false});
     try{localStorage.setItem(pickKey(c),JSON.stringify([...new Set([...pickedAds(c),ad])]))}catch(x){}
     el.disabled=true;el.textContent=`Sent to ${set().owner}`;el.classList.remove('pri');const sm=el.closest('details')?.querySelector('summary');if(sm&&!sm.querySelector('.pill'))sm.insertAdjacentHTML('beforeend','<span class="pill good">Picked</span>');toast(`Sent to ${set().owner}`);break}
+  case 'acctsend':{const id=p[0],L=ACCT.flatMap(a=>a[2]),v={};document.querySelectorAll('[data-acct]').forEach(i=>v[i.dataset.acct.split('|')[1]]=i.value.trim().replace(/\s+/g,' '));
+    const got=L.filter(([k])=>v[k]);if(!got.length){toast('Fill in at least one first',1);break}
+    if(got.some(([k])=>/pass ?word|\bpw\b|passcode/i.test(v[k]))){toast('Please take the password out. It is not needed.',1);break}
+    const note=ACCT_TAG+'\n'+got.map(([k,l])=>`${l}: ${v[k]}`).join('\n');
+    el.disabled=true;if(!admin){const {error}=await sb.rpc('submit_request',{note});if(error){el.disabled=false;toast(error.message,1);break}}else await put('notes',{clientId:id,type:'Client request',text:note,by:'Portal (entered by Drew)',done:false});
+    acctPut(id,{...v,sent:1});render();toast(`Sent to ${set().owner}`);break}
   case 'preq':{const t=document.getElementById('preq').value.trim();if(!t){toast('Type your request first',1);break}
     if(!admin){const {error}=await sb.rpc('submit_request',{note:t});if(error){toast(error.message,1);break}document.getElementById('preq').value='';toast('Request sent');break}await put('notes',{clientId:p[0],type:'Client request',text:t,by:admin?'Portal (entered by Drew)':'Client portal',done:false});logA('New client request',p[0]);document.getElementById('preq').value='';toast('Request sent');break}
   case 'addline':document.getElementById('lines').insertAdjacentHTML('beforeend',lineRow({qty:1}));updLines();break;
