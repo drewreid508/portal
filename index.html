@@ -349,13 +349,70 @@ async function loadAll(){
   for(;;){const {data,error}=await sb.from('records').select('id,col,data').range(from,from+999);if(error){toast('Could not load data: '+error.message,1);mode='local';break}all.push(...data);if(data.length<1000)break;from+=1000}
   COLS.forEach(c=>S[c]=[]);all.forEach(r=>{if(S[r.col])S[r.col].push({...r.data,id:r.id})});
   const pr=await sb.from('profiles').select('*').order('created_at',{ascending:false});PROFILES=pr.data||[];
-  await loadSocial();await resolveSigned();if(mode!=='local')mode='db';queue()}
+  await loadSocial();await resolveSigned();if(mode!=='local')mode='db';queue();loadBilling()}
 async function loadPortal(){
   const {data,error}=await sb.rpc('portal_data');if(error){toast('Could not load your page: '+error.message,1);return}
   COLS.forEach(c=>S[c]=[]);if(!data)return;
   if(data.client)S.clients=[data.client];if(data.agency)S.settings=[data.agency];
   ['videos','events','posts','invoices','payments','files','insights','campaigns'].forEach(c=>S[c]=data[c]||[]);
-  V.portalClient=data.client?.id||'';if(data.client)setDoor(portalSlug(data.client));await resolveSigned();mode='db';queue()}
+  V.portalClient=data.client?.id||'';if(data.client)setDoor(portalSlug(data.client));await resolveSigned();mode='db';queue();loadBilling()}
+/* ---------- card payments (Square) ---------- */
+let BILL={ready:false,clients:{}};
+async function billCall(body){const {data:a}=await sb.auth.getSession();const {data,error}=await sb.functions.invoke('square-billing',{body,headers:{Authorization:'Bearer '+CFG.anonKey,'x-user-token':a?.session?.access_token||''}});if(error)throw new Error('Could not reach the payment server. Check your connection and try again.');if(data?.error)throw new Error(data.error);return data||{ready:false}}
+async function loadBilling(){try{BILL=admin?await billCall({action:'list'}):{ready:false,me:await billCall({action:'status'}),clients:{}};if(!admin)BILL.ready=!!BILL.me?.ready}catch(e){if(!BILL.ready)BILL={ready:false,clients:{}}}queue()}
+const billOf=id=>BILL.clients?.[id];
+const autopay=id=>!!billOf(id)?.active&&!billOf(id)?.endsOn;
+const cardName=k=>k?`${esc(String(k.brand||'Card').toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()))} ending ${esc(k.last4)}`:'';
+const fdl=s=>s?pd(s).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'—';
+const c2=n=>n%100?money2(n/100):money(n/100);
+function payBox(b,prev){ // what the client sees
+  if(!b?.ready)return '';const off=prev&&!b.test?' disabled title="Only the client can enter their card"':'',q=b.quote;
+  const test=b.test?'<span class="pill warn">Test mode, no real money</span>':'';
+  const fail=b.failed?`<div class="notice bad" style="margin:12px 0 0"><span>!</span><div><b>${esc(b.failed.label)} didn't go through.</b> The bank declined ${c2(b.failed.cents)}. ${safeUrl(b.failed.url)?`<a href="${esc(b.failed.url)}" target="_blank" rel="noopener">Pay it here</a>, then change`:'Change'} the card below so next month works.</div></div>`:'';
+  if(b.active)return `<section class="panel" id="paybox" style="margin-bottom:16px"><div class="ph"><h2>Automatic payments</h2>${test||(b.endsOn?'<span class="pill warn">Ending</span>':b.failed?'<span class="pill bad">Card declined</span>':'<span class="pill good">On</span>')}</div>
+   <div class="big">${cardName(b.card)}</div><p class="mut" style="margin:4px 0 0">${b.endsOn?`Automatic payments end ${fdl(b.endsOn)}.${b.next?` Last charge: ${c2(b.amount)} on ${fdl(b.next)}.`:''}`:`Next charge: <b style="color:var(--ink)">${c2(b.amount)} on ${fdl(b.next)}</b>, then every month.`}</p>${fail}
+   <div class="row mt"><button class="btn" data-act="paycard|card"${off}>Change card</button></div></section>`;
+  const rows=[...(q?.due||[]).map(d=>[d.label,'Today',d.cents]),['Monthly plan',`${fdl(q?.start)}, then every month`,q?.monthly||0]];
+  return `<section class="panel" id="paybox" style="margin-bottom:16px"><div class="ph"><h2>${b.needsCard&&!q?.dueCents?'One more step: save your card':'Pay by card'}</h2>${test}</div>
+   <p class="mut" style="margin:0 0 8px">${b.checking?'We\'re still confirming your last payment. If this doesn\'t change in a few minutes, press the button. You won\'t be charged twice.':b.needsCard&&!q?.dueCents?'You\'re paid up for now. Save your card and the monthly payment runs by itself.':'Put your card in once and the monthly payment runs by itself.'}</p>
+   ${rows.map(([l,w,c])=>`<div class="rev row" style="flex-wrap:nowrap"><span>${esc(l)}<div class="mut small">${esc(w)}</div></span><span class="sp1"></span><b>${c2(c)}</b></div>`).join('')}
+   <div class="row mt"><button class="btn pri" data-act="paycard|setup"${off}>${q?.dueCents?`Add card and pay ${c2(q.dueCents)}`:'Add card'}</button></div></section>`}
+let sqCard=null,payBusy=false,payCtx=null; // payCtx = exactly what the open window showed them
+const loadSquare=test=>new Promise((ok,no)=>{if(window.Square)return ok();const s=document.createElement('script');s.src=test?'https://sandbox.web.squarecdn.com/v1/square.js':'https://web.squarecdn.com/v1/square.js';s.onload=()=>window.Square?ok():no(new Error());s.onerror=()=>{s.remove();no(new Error())};document.head.append(s)});
+const payErr=m=>{const e=document.getElementById('payerr');if(e){e.textContent=m;e.hidden=!m}};
+async function openPay(kind){
+  const b=BILL.me;if(!b?.ready)return;payCtx=b;const q=b.quote,set=kind==='setup';
+  const label=set?(q.dueCents?`Pay ${c2(q.dueCents)}`:'Save card'):'Save new card';
+  openDlg(set?'Add your card':'Change card',`<div class="mb" style="display:block">${b.test?'<div class="notice warn"><span>ⓘ</span><div><b>Test mode.</b> Use card 4111 1111 1111 1111, any future date, CVV 111, any ZIP.</div></div>':''}
+   ${set?`<dl class="dl" style="margin-bottom:16px"><dt>Today</dt><dd><b>${q.dueCents?c2(q.dueCents):'Nothing'}</b>${q.due.length?`<div class="mut small">${q.due.map(d=>esc(d.label)).join('<br>')}</div>`:''}</dd><dt>Every month</dt><dd><b>${c2(q.monthly)}</b><div class="mut small">First one ${fdl(q.start)}</div></dd></dl>`:`<p class="mut" style="margin-top:0">This replaces ${cardName(b.card)}. Nothing is charged today.</p>`}
+   <div id="sqcard" style="min-height:92px"><p class="mut small">Loading the secure card form…</p></div>
+   ${set?`<label class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:10px;cursor:pointer"><input type="checkbox" id="payok" style="width:22px;height:22px;flex:none;margin:1px 0 0"><span class="small">${esc(q.terms)}</span></label>`:''}
+   <div class="notice bad" id="payerr" role="alert" style="margin:14px 0 0" hidden></div>
+   <p class="src">Your card goes straight to Square. 508 Media Co never sees or stores the number.</p></div>`,
+   `<button class="btn" data-act="close" id="payx">Cancel</button><span class="sp"></span><button class="btn pri" id="paygo" data-act="paygo|${kind}" disabled>${label}</button>`);
+  try{await loadSquare(b.test);const old=sqCard;sqCard=null;if(old)old.destroy().catch(()=>{});
+    const card=await window.Square.payments(b.appId,b.locationId).card({style:{input:{color:'#F2F4F8',fontSize:'16px'},'input::placeholder':{color:'#8E96AB'},'.input-container':{borderColor:'#3A4258',borderRadius:'8px'},'.input-container.is-focus':{borderColor:'#488FF6'},'.input-container.is-error':{borderColor:'#F0565B'},'.message-text':{color:'#8E96AB'},'.message-text.is-error':{color:'#F0565B'},'.message-icon':{color:'#8E96AB'},'.message-icon.is-error':{color:'#F0565B'}}});
+    const box=document.getElementById('sqcard');if(!box||!dlg.open)return;box.innerHTML='';await card.attach('#sqcard');sqCard=card;const go=document.getElementById('paygo');if(go)go.disabled=false}
+  catch(e){const box=document.getElementById('sqcard');if(box)box.innerHTML='';payErr('The card form didn\'t load. Close this, refresh the page and try again. If you use an ad blocker, turn it off for this page.')}}
+async function goPay(kind){
+  if(payBusy||!sqCard||!payCtx)return;const b=payCtx,set=kind==='setup',go=document.getElementById('paygo'),x=document.getElementById('payx'),txt=go.textContent;payErr('');
+  if(set&&!document.getElementById('payok').checked){payErr('Check the box to agree to the monthly charge first.');return}
+  payBusy=true;go.disabled=x.disabled=true;go.textContent=set&&b.quote.dueCents?'Paying…':'Saving…';
+  try{
+    const [givenName,...rest]=String(PROFILE?.full_name||'').trim().split(/\s+/);
+    const v={intent:set&&b.quote.dueCents?'CHARGE_AND_STORE':'STORE',customerInitiated:true,sellerKeyedIn:false,billingContact:{givenName:givenName||undefined,familyName:rest.join(' ')||undefined,email:ME?.email||undefined,countryCode:'US'}};
+    if(v.intent==='CHARGE_AND_STORE'){v.amount=(b.quote.dueCents/100).toFixed(2);v.currencyCode='USD'}
+    const r=await sqCard.tokenize(v);if(r.status!=='OK')throw new Error(r.errors?.[0]?.message||'Check the card details and try again.');
+    const d=await billCall({action:kind,token:r.token,agree:set||undefined,key:set?b.quote.key:undefined,clientId:admin?V.portalClient:undefined});
+    BILL.me=d;payBusy=false;dlg.close();if(admin)await loadAll();else await loadPortal();toast(d.warning||(set?'Done. Automatic payments are on.':'New card saved.'),d.warning?1:0)}
+  catch(e){payBusy=false;if(go.isConnected){go.disabled=x.disabled=false;go.textContent=txt}payErr(e.message);try{BILL.me=await billCall({action:'status',clientId:admin?V.portalClient:undefined});queue()}catch(z){}}}
+function billPanel(c){ // Drew's side, on the client's Billing tab
+  const b=billOf(c.id);if(!BILL.ready)return '';
+  if(!b?.active)return `<div class="notice blue"><span>ⓘ</span><div><b>${c.cardPay==='On'?'Waiting for their card.':'Card payments are off for this client.'}</b> ${c.cardPay==='On'?`${esc(c.contact||c.name)} sees the card form at ${esc(portalLink(c))}.`:'Edit the client and set Card payments to On to show them the card form.'}${b?.checking?' A payment is still being confirmed with Square. Check your Square Dashboard before taking another one.':''}${b?.error?' Last problem: '+esc(b.error):''}</div></div>`;
+  const want=Math.round(num(c.monthly)*100);
+  return `<section class="panel" style="margin-bottom:16px"><div class="ph"><h2>Automatic payments</h2>${b.endsOn?'<span class="pill warn">Ending</span>':b.failed?'<span class="pill bad">Card declined</span>':'<span class="pill good">On</span>'}</div><dl class="dl"><dt>Card</dt><dd>${cardName(b.card)||'—'}</dd><dt>Amount</dt><dd>${c2(b.amount)} a month</dd><dt>${b.endsOn?'Ends':'Next charge'}</dt><dd>${fdl(b.endsOn||b.next)}</dd><dt>Agreed</dt><dd>${b.agreedAt?fdl(b.agreedAt.slice(0,10)):'—'}${b.agreedBy?' · '+esc(b.agreedBy):''}</dd></dl>
+   ${b.failed?`<p class="late">${esc(b.failed.label)} was declined (${c2(b.failed.cents)}). Square emailed them a link to pay it.</p>`:''}${b.error?`<p class="late">${esc(b.error)}</p>`:''}
+   <div class="row mt">${want&&want!==b.amount&&!b.endsOn?`<button class="btn pri" data-act="payprice|${c.id}">Charge ${c2(want)} from now on</button>`:''}<button class="btn" data-act="paysync">Check Square now</button>${b.endsOn?'':`<button class="btn bad" data-act="paystop|${c.id}">Stop payments</button>`}</div></section>`}
 const byId=(col,id)=>S[col].find(x=>x.id===id);
 /* every client gets a named portal and a link: "Prime Cut Portal" = portal.508mediaco.com/prime-cut */
 const portalName=c=>String(c?.portalName||'').trim()||`${c?.name||'Client'} Portal`;
@@ -395,7 +452,11 @@ function upcomingShoots(days){const end=addD(TODAY,days);const ev=S.events.filte
 function alerts(){
   const A=[];const in7=addD(TODAY,7),in30=addD(TODAY,30);
   S.invoices.forEach(v=>{const s=invStatus(v),b=invBal(v);if(s==='Overdue')A.push({lv:'bad',ic:'money',t:`Overdue: ${v.number||'invoice'} · ${money(b)}`,s:`${cname(v.clientId)} · due ${fd(v.due)}`,go:'billing'});else if(b>0&&v.due&&v.due<=in7&&s!=='Draft')A.push({lv:'warn',ic:'money',t:`Invoice due ${fd(v.due)} · ${money(b)}`,s:cname(v.clientId),go:'billing'})});
-  S.clients.forEach(c=>{const n=nextBill(c);if(n&&n<=in7&&!retainerInvoiced(c,n))A.push({lv:'warn',ic:'money',t:`Retainer due ${fd(n)} · ${money(c.monthly)}`,s:`${c.name} · no invoice made yet`,go:'billing'});
+  S.clients.forEach(c=>{const n=nextBill(c);if(n&&n<=in7&&!retainerInvoiced(c,n)&&!autopay(c.id))A.push({lv:'warn',ic:'money',t:`Retainer due ${fd(n)} · ${money(c.monthly)}`,s:`${c.name} · no invoice made yet`,go:'billing'});
+    const bl=billOf(c.id);if(bl?.failed)A.push({lv:'bad',ic:'money',t:`Card declined: ${c.name} · ${c2(bl.failed.cents)}`,s:`${bl.failed.label}. Square emailed them a link to pay it`,go:'client-'+c.id});
+    if(bl?.error||bl?.checking)A.push({lv:'bad',ic:'money',t:`Check the card payment for ${c.name}`,s:bl.error||'Square hasn\'t confirmed the last payment yet',go:'client-'+c.id});
+    if(autopay(c.id)&&c.status!=='Active')A.push({lv:'bad',ic:'money',t:`${c.name} is still being charged`,s:`Marked ${c.status}, but automatic payments are on`,go:'client-'+c.id});
+    else if(autopay(c.id)&&num(c.monthly)&&Math.round(num(c.monthly)*100)!==bl.amount)A.push({lv:'warn',ic:'money',t:`Price doesn't match for ${c.name}`,s:`Their card is charged ${c2(bl.amount)}, the plan says ${money(c.monthly)}`,go:'client-'+c.id});
     if(introOver(c))A.push({lv:'warn',ic:'money',t:`Intro price is up: ${c.name}`,s:`Change Monthly amount from ${money(c.monthly)} to ${money(c.regular)} before the next invoice`,go:'client-'+c.id});
     if(c.renewal&&c.renewal>=TODAY&&c.renewal<=in30)A.push({lv:'blue',ic:'cal',t:`Contract renewal ${fd(c.renewal)}`,s:c.name,go:'client-'+c.id})});
   upcomingShoots(3).forEach(e=>A.push({lv:'blue',ic:'cam',t:`Shoot ${e.date===TODAY?'today':fd(e.date)}: ${e.title}`,s:cname(e.clientId),go:'calendar'}));
@@ -436,7 +497,7 @@ const NAV=[['overview','Overview','home'],['clients','Clients','users'],['portal
 /* ---------- form schemas ---------- */
 const F=(k,l,t='text',o={})=>({k,l,t,...o});
 const SCH={
-clients:{title:'client',f:[F('name','Business name','text',{req:1}),F('status','Status','sel',{o:['Active','Lead','Paused','Former'],def:'Active'}),F('portalName','Portal name (blank = business name + Portal)'),F('contact','Main contact'),F('phone','Phone','tel'),F('email','Email','email'),F('website','Website','url'),F('address','Business address','text',{w:1}),F('industry','Industry'),F('social','Social links (one per line)','area',{w:1}),F('metaAdAccount','Meta ad account ID (numbers after act=)','text'),F('package','Monthly package','pkg'),F('monthly','Monthly amount ($)','num'),F('regular','Regular price after intro ($)','num'),F('introMonths','Intro price lasts (months)','num'),F('priceNote','Price note (client sees this)','text',{w:1}),F('includes','What the plan includes, one per line as  Label: detail  (client sees this)','area',{w:1,big:1}),F('aboutPlan','About You video: # title, then lines starting What:  Time:  Say:  Ask:  Film:  (client sees this)','area',{w:1,big:1}),F('adIdeas','Ad ideas + scripts: # title for each ad, then For:  Length:  Ready:  Say:  Film:  (client sees this)','area',{w:1,big:1}),F('monthPlan','Month by month: # January 2027, then Film:  Videos:  Posts:  Ads:  (client sees this)','area',{w:1,big:1}),F('needs','What you need from them, one per line. Start a finished line with [x] (client sees this)','area',{w:1,big:1}),F('tgtShoots','Shoots per month (goal)'),F('tgtVideos','Videos per month (goal)'),F('tgtPosts','Posts per month (goal)'),F('billingDay','Billing day of month (1–28)','num',{def:1}),F('billingStart','First retainer due date','date'),F('start','Contract start','date'),F('renewal','Contract renewal','date'),F('payStatus','Payment status (manual)','sel',{o:['Current','Due','Late','Not billed yet']}),F('logo','Logo (link or upload)','asset',{w:1,accept:'image/*'}),F('hashtags','Saved hashtag sets','area',{w:1}),F('notes','Client notes','area',{w:1})]},
+clients:{title:'client',f:[F('name','Business name','text',{req:1}),F('status','Status','sel',{o:['Active','Lead','Paused','Former'],def:'Active'}),F('portalName','Portal name (blank = business name + Portal)'),F('contact','Main contact'),F('phone','Phone','tel'),F('email','Email','email'),F('website','Website','url'),F('address','Business address','text',{w:1}),F('industry','Industry'),F('social','Social links (one per line)','area',{w:1}),F('metaAdAccount','Meta ad account ID (numbers after act=)','text'),F('package','Monthly package','pkg'),F('monthly','Monthly amount ($)','num'),F('regular','Regular price after intro ($)','num'),F('introMonths','Intro price lasts (months)','num'),F('priceNote','Price note (client sees this)','text',{w:1}),F('includes','What the plan includes, one per line as  Label: detail  (client sees this)','area',{w:1,big:1}),F('aboutPlan','About You video: # title, then lines starting What:  Time:  Say:  Ask:  Film:  (client sees this)','area',{w:1,big:1}),F('adIdeas','Ad ideas + scripts: # title for each ad, then For:  Length:  Ready:  Say:  Film:  (client sees this)','area',{w:1,big:1}),F('monthPlan','Month by month: # January 2027, then Film:  Videos:  Posts:  Ads:  (client sees this)','area',{w:1,big:1}),F('needs','What you need from them, one per line. Start a finished line with [x] (client sees this)','area',{w:1,big:1}),F('tgtShoots','Shoots per month (goal)'),F('tgtVideos','Videos per month (goal)'),F('tgtPosts','Posts per month (goal)'),F('billingDay','Billing day of month (1–28)','num',{def:1}),F('billingStart','First retainer due date','date'),F('start','Contract start','date'),F('renewal','Contract renewal','date'),F('cardPay','Card payments on their page','sel',{o:['Off','On'],def:'Off'}),F('payStatus','Payment status (manual)','sel',{o:['Current','Due','Late','Not billed yet']}),F('logo','Logo (link or upload)','asset',{w:1,accept:'image/*'}),F('hashtags','Saved hashtag sets','area',{w:1}),F('notes','Client notes','area',{w:1})]},
 videos:{title:'video',f:[F('title','Video title','text',{req:1,w:1}),F('clientId','Client','client',{req:1}),F('stage','Stage','stage',{def:'Content Ideas'}),F('format','Format','sel',{o:['16:9','9:16','1:1','4:5']}),F('editor','Editor','editor'),F('shoot','Shoot date','date'),F('due','Due date','date'),F('platforms','Publishing platforms','multi',{o:PLAT,w:1}),F('description','Description','area',{w:1}),F('script','Script','area',{w:1,big:1}),F('fileUrl','Video file (link or upload)','asset',{w:1,accept:'video/*'}),F('approval','Approval status','sel',{o:['Not sent','Pending','Approved','Revisions requested']}),F('revNotes','Internal revision notes','area',{w:1})]},
 events:{title:'calendar item',f:[F('title','Title','text',{req:1,w:1}),F('type','Type','sel',{o:['Shoot','Meeting','Away','Deadline','Other'],def:'Shoot'}),F('clientId','Client','client'),F('date','Date','date',{req:1}),F('end','End date (optional)','date'),F('time','Time','time'),F('location','Location'),F('notes','Notes','area',{w:1})]},
 posts:{title:'post',f:[F('clientId','Client','client',{req:1}),F('date','Post date','date',{req:1}),F('time','Time','time'),F('status','Status','sel',{o:['Idea','Drafted','Scheduled','Published'],def:'Drafted'}),F('platforms','Platforms','multi',{o:PLAT,w:1}),F('title','Internal title','text',{w:1}),F('caption','Caption','area',{w:1}),F('hashtags','Hashtags','area',{w:1}),F('description','Post description / notes','area',{w:1}),F('media','Media (link or upload)','asset',{w:1}),F('videoId','Linked video','video'),F('views','Views','num'),F('reach','Reach','num'),F('likes','Likes','num'),F('comments','Comments','num'),F('shares','Shares','num'),F('saves','Saves','num')]},
@@ -530,7 +591,7 @@ VIEWS.overview=()=>{
    </section>
    <section class="panel"><div class="ph"><h2>Revenue, last 12 months</h2></div>
    ${anyRev?`<div class="fig" id="fRev"><svg></svg></div><div class="legend"><span><i style="background:#488FF6"></i>Recurring</span><span><i style="background:#7FB2FF55"></i>One-time</span></div>`:`<div class="empty">No payments recorded yet. Record one in Billing and this chart fills in.</div>`}
-   <p class="src mt">From payments you record in Billing. Square isn't connected, so nothing here is pulled automatically.</p></section>
+   <p class="src mt">${BILL.ready?'Card payments come in from Square. Cash, checks and the rest are what you record in Billing.':"From payments you record in Billing. Square isn't connected, so nothing here is pulled automatically."}</p></section>
   </div>
   <div class="grid g3 mt">
    <section class="panel"><h2>Profit vs expenses</h2><div class="fig" id="fPE" style="height:180px"><svg></svg></div><div class="legend"><span><i style="background:#3DD68C"></i>Profit</span><span><i style="background:#F0565B99"></i>Expenses</span></div></section>
@@ -632,7 +693,7 @@ function clientView(id){
   if(t==='photos')body=photoTab(c);
   if(t==='videos')body=`<div class="ph" style="margin-bottom:12px">${newBtn('videos','Video',JSON.stringify({clientId:id}))}</div>`+vidTable(vids);
   if(t==='content')body=`<div class="row" style="margin-bottom:12px">${newBtn('posts','Post',JSON.stringify({clientId:id}))}<button class="btn" data-act="new" data-col="events" data-pre="${esc(JSON.stringify({clientId:id,type:'Shoot'}))}">+ Shoot</button></div>`+postTable(S.posts.filter(p=>p.clientId===id))+`<h3 class="mt" style="margin-bottom:8px">Shoots & meetings</h3>`+table([{l:'Date',f:e=>fd(e.date)},{l:'Type',f:e=>esc(e.type)},{l:'Title',f:e=>esc(e.title)},{l:'Location',f:e=>esc(e.location||'')}],S.events.filter(e=>e.clientId===id).sort((a,b)=>a.date<b.date?1:-1),{click:e=>ed('events',e.id)})+(c.hashtags?`<h3 class="mt">Saved hashtags</h3><p class="mut" style="white-space:pre-wrap">${esc(c.hashtags)}</p>`:'');
-  if(t==='billing')body=`<div class="row" style="margin-bottom:12px">${newBtn('invoices','Invoice',JSON.stringify({clientId:id}))}</div>`+invTable(inv)+`<h3 class="mt" style="margin-bottom:8px">Payment history</h3>`+payTable(pay);
+  if(t==='billing')body=billPanel(c)+`<div class="row" style="margin-bottom:12px">${newBtn('invoices','Invoice',JSON.stringify({clientId:id}))}</div>`+invTable(inv)+`<h3 class="mt" style="margin-bottom:8px">Payment history</h3>`+payTable(pay);
   if(t==='files')body=`<div class="row" style="margin-bottom:12px">${newBtn('files','File',JSON.stringify({clientId:id}))}</div>`+fileTable(S.files.filter(f=>f.clientId===id&&!isPhoto(f)));
   if(t==='notes')body=`<div class="row" style="margin-bottom:12px">${newBtn('notes','Note',JSON.stringify({clientId:id}))}</div>`+noteList(S.notes.filter(n=>n.clientId===id));
   if(t==='growth'){const cs=S.campaigns.filter(x=>x.clientId===id),gs=S.gbp.filter(x=>x.clientId===id),ws=S.sites.filter(x=>x.clientId===id);
@@ -725,11 +786,11 @@ VIEWS.billing=()=>{
   const t=V.btab;let body='';
   if(t==='invoices')body=invTable(S.invoices);
   if(t==='payments')body=payTable(S.payments);
-  if(t==='recurring')body=table([{l:'Client',f:x=>`<b>${esc(x.c.name)}</b>`},{l:'Package',f:x=>esc(x.c.package||'')},{l:'Amount',n:1,f:x=>money(x.c.monthly)},{l:'Next due',f:x=>fd(x.d)},{l:'Invoice',f:x=>retainerInvoiced(x.c,x.d)?'<span class="pill good">Made</span>':`<button class="btn sm pri" data-act="mkret|${x.c.id}|${x.d}">Create invoice</button>`}],due,{empty:'No active retainers. Set a monthly amount on an active client.'});
+  if(t==='recurring')body=table([{l:'Client',f:x=>`<b>${esc(x.c.name)}</b>`},{l:'Package',f:x=>esc(x.c.package||'')},{l:'Amount',n:1,f:x=>money(x.c.monthly)},{l:'Next due',f:x=>fd(x.d)},{l:'Invoice',f:x=>retainerInvoiced(x.c,x.d)?'<span class="pill good">Made</span>':autopay(x.c.id)?'<span class="pill good">Automatic, by card</span>':`<button class="btn sm pri" data-act="mkret|${x.c.id}|${x.d}">Create invoice</button>`}],due,{empty:'No active retainers. Set a monthly amount on an active client.'});
   if(t==='expenses')body=table([{l:'Date',f:e=>fd(e.date)},{l:'Category',f:e=>esc(e.category||'')},{l:'Vendor',f:e=>esc(e.vendor||'')},{l:'Client',f:e=>esc(e.clientId?cname(e.clientId):'')},{l:'Amount',n:1,f:e=>money2(e.amount)}],S.expenses.sort((a,b)=>a.date<b.date?1:-1),{click:e=>ed('expenses',e.id),empty:'No expenses logged.'});
   const tabs=[['invoices','Invoices'],['payments','Payment history'],['recurring','Recurring retainers'],['expenses','Expenses']];
   return head('Billing & payments',`${money(out)} outstanding${od.length?` · <span class="late">${od.length} overdue</span>`:''}`,`<button class="btn" data-act="new" data-col="expenses">+ Expense</button><button class="btn" data-act="new" data-col="payments">+ Record payment</button>${newBtn('invoices','Invoice')}`)+
-  `<div class="notice blue"><span>ⓘ</span><div><b>Square is not connected yet.</b> Payments here are manual records you enter, marked "Manual record". Once Square is connected, card payments and autopay subscriptions will arrive marked "Square (verified)". Card numbers are never stored in this dashboard; Square holds them.</div></div>
+  `${BILL.ready?`<div class="notice ${BILL.test?'warn':'blue'}"><span>ⓘ</span><div><b>${BILL.test?'Square is in test mode. No real money moves.':'Square is connected.'}</b> Card payments show up here on their own, checked every hour. Card numbers stay with Square. <button class="btn sm" data-act="paysync">Check Square now</button></div></div>`:`<div class="notice blue"><span>ⓘ</span><div><b>Square is not connected yet.</b> Payments here are manual records you enter, marked "Manual record". Once Square is connected, card payments and autopay subscriptions will arrive marked "Square (verified)". Card numbers are never stored in this dashboard; Square holds them.</div></div>`}
   <div class="kpis"><div class="kpi hero"><span>MRR</span><b>${money(mrr())}</b></div><div class="kpi"><span>Collected in ${MON[+k.slice(5)-1]}</span><b>${money(paidIn(k).reduce((s,p)=>s+num(p.amount),0))}</b></div><div class="kpi${od.length?' alert':''}"><span>Outstanding</span><b>${money(out)}</b><small>${S.invoices.filter(v=>invBal(v)>0).length} open invoice(s)</small></div><div class="kpi"><span>Next retainer</span><b>${due[0]?fd(due[0].d):'—'}</b><small>${due[0]?esc(due[0].c.name):''}</small></div><div class="kpi"><span>Expenses in ${MON[+k.slice(5)-1]}</span><b>${money(S.expenses.filter(e=>(e.date||'').startsWith(k)).reduce((s,e)=>s+num(e.amount),0))}</b></div></div>
   <div class="tabs">${tabs.map(([a,l])=>`<button class="${t===a?'on':''}" data-act="btab|${a}">${l}</button>`).join('')}</div>${body}`};
 
@@ -742,8 +803,8 @@ function invoiceDetail(id){
    <div class="tot"><span class="mut">Subtotal</span><span>${money2(sub)}</span></div>${num(v.discount)?`<div class="tot"><span class="mut">Discount</span><span>-${money2(v.discount)}</span></div>`:''}${num(v.tax)?`<div class="tot"><span class="mut">Tax</span><span>${money2(v.tax)}</span></div>`:''}
    <div class="tot" style="font-size:18px"><span>Total</span><span>${money2(invTotal(v))}</span></div><div class="tot"><span class="mut">Paid</span><span>${money2(invPaid(v))}</span></div><div class="tot" style="color:${invBal(v)?'var(--warn)':'var(--good)'}"><span>Balance</span><span>${money2(invBal(v))}</span></div>
    ${v.notes?`<p class="mut small" style="white-space:pre-wrap">${esc(v.notes)}</p>`:''}
-   <h3 class="mt">Payments</h3>${pays.length?pays.map(p=>`<div class="rev">${fd(p.date)} · ${money2(p.amount)} · ${esc(p.method||'')} <span class="pill">Manual record</span></div>`).join(''):'<p class="mut small">None recorded.</p>'}
-   <p class="src">Pay-by-card link: available once Square is connected.</p></div>`,
+   <h3 class="mt">Payments</h3>${pays.length?pays.map(p=>`<div class="rev">${fd(p.date)} · ${money2(p.amount)} · ${esc(p.method||'')} ${p.source==='square'?'<span class="pill good">Square (verified)</span>':'<span class="pill">Manual record</span>'}</div>`).join(''):'<p class="mut small">None recorded.</p>'}
+   </div>`,
    `<button class="btn bad" data-act="del|invoices|${id}">Delete</button><span class="sp"></span><button class="btn" data-act="${ed('invoices',id)}">Edit</button>${invBal(v)>0?`<button class="btn pri" data-act="payfor|${id}">Record payment</button>`:''}`)}
 
 /* files */
@@ -792,7 +853,7 @@ VIEWS.portal=()=>{
   const cs=S.clients.filter(c=>c.status!=='Former');if(!V.portalClient&&cs[0])V.portalClient=cs[0].id;const c=byId('clients',V.portalClient);
   const sw=admin?`<div class="filters"><span class="mut">Viewing as</span><select id="pc">${opt(cs.map(x=>[x.id,portalName(x)]),V.portalClient)}</select></div><div class="notice blue"><span>ⓘ</span><div><b>This is a preview of what ${esc(c?.name||'a client')} would see.</b> They only ever see their own videos, invoices, posts and shared files. ${c?`They sign in at <b>${esc(portalLink(c))}</b> and see exactly this, nothing more.`:''} Approvals and requests you make here are saved for real.</div></div>`:'';
   if(!c&&!admin)return head(doorName()||'Your portal','')+`<p class="mut">${mode==='loading'?'Loading your page…':'Your page is not connected yet.'}</p>`;
-  if(!c)return head('Client portal','')+sw+'<div class="empty">No clients yet.</div>';
+  if(!c)return head('Client portal','')+sw+'<div class="empty">No clients yet.</div>';if(admin&&BILL.ready&&BILL.want!==c.id){BILL.want=c.id;const id=c.id;billCall({action:'status',clientId:id}).then(d=>{if(BILL.want===id){BILL.me=d;BILL.meFor=id;queue()}}).catch(()=>{})}
   const st=set();const vids=S.videos.filter(v=>v.clientId===c.id);const pend=vids.filter(v=>v.stage==='Client Approval');const done=vids.filter(v=>['Approved','Scheduled for Posting','Published'].includes(v.stage));
   const shoots=S.events.filter(e=>e.clientId===c.id&&e.type==='Shoot'&&e.date>=TODAY).sort((a,b)=>a.date<b.date?-1:1);
   const posts=S.posts.filter(p=>p.clientId===c.id&&p.date>=addD(TODAY,-14)).sort((a,b)=>a.date<b.date?-1:1);
@@ -804,6 +865,7 @@ VIEWS.portal=()=>{
     ${actions?`<div class="row mt"><button class="btn good" data-act="approve|${v.id}">✓ Approve</button><button class="btn" data-act="revise|${v.id}">Request changes</button></div>`:''}</section>`};
   return head(esc(portalName(c)),admin?'What this client sees':`Hi ${esc((PROFILE?.full_name||c.contact||c.name).split(' ')[0])}`)+sw+
   `<div class="portal"><section class="panel" style="margin-bottom:16px"><div class="cl">${logoEl(c,1)}<div><h2>${esc(c.name)}</h2><div class="big">${esc(c.package||'Your plan')}${num(c.monthly)?` · ${money(c.monthly)} a month`:''}</div>${c.priceNote?`<div class="mut">${esc(c.priceNote)}</div>`:pkg?`<div class="mut">${esc(pkg.inc)}</div>`:''}</div></div></section>
+  ${payBox(admin?(BILL.meFor===c.id?BILL.me:null):BILL.me,admin)}
   <h2 style="margin:6px 0 10px">Needs your OK (${pend.length})</h2>${pend.length?pend.map(v=>vcard(v,1)).join(''):'<div class="empty">Nothing waiting on you right now.</div>'}
   <div class="grid mt"><section class="panel"><h2>Next filming days</h2>${shoots.length?shoots.map(e=>`<div class="rev"><b>${fd(e.date)}</b> ${pd(e.date).toLocaleDateString('en-US',{weekday:'long'})}${e.time?' · '+esc(e.time):''}<div class="mut small">${esc(e.title)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="mut">No filming days booked yet.</p>'}</section>
 </div>
@@ -815,7 +877,7 @@ VIEWS.portal=()=>{
   ${ads.length||inclOf(c).some(([a])=>/ads/i.test(a))?`<h2 style="margin:24px 0 10px">Your ads</h2>${ads.length?(()=>{const s=k=>ads.reduce((n,x)=>n+num(x[k]),0);const sp=s('spend'),ld=s('leads');return `<section class="panel"><div class="stat3"><div><span>Ad spend so far</span><b>${money(sp)}</b></div><div><span>Leads</span><b>${ld}</b></div><div><span>Cost per lead</span><b>${ld?money2(sp/ld):'—'}</b></div><div><span>Jobs booked</span><b>${s('jobs')}</b></div><div><span>Work booked</span><b>${money(s('revenue'))}</b></div></div>${ads.map(x=>`<div class="rev row"><span>${esc(x.name)}</span><span class="sp1"></span><span class="mut small">${num(x.leads)} leads</span>${stPill(x.status)}</div>`).join('')}</section>`})():'<div class="empty">Your leads, cost per lead and booked jobs show up here once the first ads are running.</div>'}`:''}
   <h2 style="margin:24px 0 4px">Your social media</h2><p class="mut" style="margin:0 0 12px">Instagram, Facebook and Google${S.insights.some(i=>i.clientId===c.id)?', updated every morning':''}. ${esc(st.owner)} handles all posting.</p>${socialBlock(c.id,!admin)}
   <h2 style="margin:20px 0 10px">Finished videos (${done.length})</h2>${done.length?done.map(v=>vcard(v,0)).join(''):'<div class="empty">Finished videos will show up here.</div>'}
-  <div class="grid g2 mt"><section class="panel"><h2>Invoices</h2>${inv.length?inv.map(v=>`<div class="rev row"><span><b>${esc(v.number)}</b> · ${fd(v.issued)}</span><span class="sp1"></span>${money2(invTotal(v))} ${stPill(invStatus(v))}</div>`).join(''):'<p class="mut">No invoices yet.</p>'}<p class="src">Online card payment arrives once Square is connected.</p>
+  <div class="grid g2 mt"><section class="panel"><h2>Invoices</h2>${inv.length?inv.map(v=>`<div class="rev row"><span><b>${esc(v.number)}</b> · ${fd(v.issued)}</span><span class="sp1"></span>${money2(invTotal(v))} ${stPill(invStatus(v))}</div>`).join(''):'<p class="mut">No invoices yet.</p>'}
    <h3 class="mt">Payment history</h3>${pays.length?pays.map(p=>`<div class="rev">${fd(p.date)} · ${money2(p.amount)}</div>`).join(''):'<p class="mut small">No payments yet.</p>'}</section>
   <section class="panel"><h2>Shared files</h2>${files.length?files.map(f=>`<div class="rev row"><span>${esc(f.name)}</span><span class="sp1"></span>${safeUrl(f.url)?`<a class="btn sm" href="${esc(f.url)}" target="_blank" rel="noopener">Open</a>`:''}</div>`).join(''):'<p class="mut">No files shared yet.</p>'}
    <h3 class="mt">Reports</h3><p class="mut small">${rep?`You get a report ${esc(rep[1].charAt(0).toLowerCase()+rep[1].slice(1))}.`:'Your monthly report arrives at the start of each month.'}</p></section></div>
@@ -1123,7 +1185,12 @@ document.addEventListener('click',async e=>{
   case 'new':{let pre={};try{pre=JSON.parse(el.dataset.pre||'{}')}catch(x){}form(el.dataset.col,pre);break}
   case 'edit':{const o=byId(p[0],p[1]);if(o)form(p[0],JSON.parse(JSON.stringify(o)));break}
   case 'save':saveForm();break;
-  case 'close':dlg.close();break;
+  case 'close':if(!payBusy)dlg.close();break;
+  case 'paycard':openPay(p[0]);break;
+  case 'paygo':goPay(p[0]);break;
+  case 'paysync':{el.disabled=true;try{const d=await billCall({action:'sync'});BILL=d;await loadAll();const bad=(d.results||[]).filter(x=>!x.ok);toast(bad.length?'Square: '+bad[0].error:'Up to date with Square',bad.length?1:0)}catch(x){toast(x.message,1)}render();break}
+  case 'payprice':{const c=byId('clients',p[0]);if(!confirm(`Charge ${c.name}'s card ${money2(c.monthly)} a month from the next payment on? Tell them first.`))break;el.disabled=true;try{BILL=await billCall({action:'price',clientId:p[0]});toast('New price saved in Square')}catch(x){toast(x.message,1)}await loadAll();break}
+  case 'paystop':{const c=byId('clients',p[0]);if(!confirm(`Stop automatic payments for ${c.name}? Their card won't be charged for any new month. To start again they have to enter a card.`))break;el.disabled=true;try{BILL=await billCall({action:'stop',clientId:p[0]});toast('Automatic payments stopped')}catch(x){toast(x.message,1)}await loadAll();break}
   case 'del':{if(p[0]==='clients'){const n=['videos','invoices','posts','campaigns','gbp','sites','files','notes','events'].reduce((s,c)=>s+S[c].filter(x=>x.clientId===p[1]).length,0);if(n){toast(`This client has ${n} linked record${n>1?'s':''}. Set their status to Former instead, or delete those first.`,1);break}}
     if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to delete';setTimeout(()=>{if(el.isConnected){el.dataset.sure='';el.textContent='Delete'}},3000);break}
     const o=byId(p[0],p[1]);await del(p[0],p[1]);if(p[0]==='files'&&/^sb:[^/]+\/photos\//.test(o?.url||''))sb.storage.from('files').remove([o.url.slice(3)]);if(p[0]==='invoices')S.payments.filter(x=>x.invoiceId===p[1]).forEach(x=>del('payments',x.id));
@@ -1280,7 +1347,8 @@ async function enter(){
   if(admin){readHash();render();await loadAll();
     if(!chan)chan=sb.channel('records-live').on('postgres_changes',{event:'*',schema:'public',table:'records'},()=>{clearTimeout(rt);rt=setTimeout(loadAll,900)}).subscribe()}
   else{V.route='portal';render();await loadPortal()}}
-window.addEventListener('focus',()=>{if(APP.hidden||!sb)return;admin?loadAll():loadPortal()});
+dlg.addEventListener('cancel',e=>{if(payBusy)e.preventDefault()});dlg.addEventListener('close',()=>{payCtx=null});
+window.addEventListener('focus',()=>{if(APP.hidden||!sb||payCtx)return;admin?loadAll():loadPortal()});
 if(!sb)showAuth('setup');
 else{sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showAuth('reset');if(ev==='SIGNED_OUT'){ME=null;admin=false;COLS.forEach(c=>S[c]=[]);showAuth('signin')}});
   sb.auth.getSession().then(({data})=>{if(location.hash.includes('type=recovery'))return;data.session?enter():showAuth('signin')})}
