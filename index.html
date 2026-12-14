@@ -147,6 +147,25 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .notice{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r);background:var(--p2);border:1px solid var(--line);color:var(--mute);font-size:14px;margin-bottom:16px}
 .notice b{color:var(--ink)}
 .notice.blue{border-color:rgba(72,143,246,.35);background:rgba(72,143,246,.07)}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.acard .ah{display:flex;align-items:center;gap:8px;margin-bottom:10px}.acard .ah .chip{margin-left:auto}
+.big1{font:800 30px/1 Archivo;margin-bottom:4px}.big1 span{font:500 13px Inter;color:var(--mute);margin-left:6px}
+.acard small.up,.up{color:var(--good)}.acard small.down{color:var(--bad)}.acard .stat3{margin-top:12px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--line);text-decoration:none;color:var(--blue2);white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pcard{position:relative;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pcard[role=button]{cursor:pointer}.pcard[role=button]:hover{border-color:#39405a}
+.pcard .multi{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px}
+.pcard .pb{padding:10px 12px;display:flex;flex-direction:column;gap:6px}.pcard .plats{display:flex;gap:4px;flex-wrap:wrap}
+.pcard .cap{margin:0;font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pb>.pill{align-self:flex-start}
+.pcard .pstats{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.pcard .row{gap:6px}
+.thumb{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--p3)}
+.thumb.none{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px}
+.mstrip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.mitem{position:relative;width:92px}.mitem .thumb{border-radius:8px}
+.mitem .btn{position:absolute;top:4px;right:4px;min-height:26px;padding:2px 7px;background:rgba(0,0,0,.7)}.mitem .btn.l{right:auto;left:4px}
+.pchks{display:flex;flex-direction:column;gap:6px}.pchk{display:flex;align-items:center;gap:8px;font-size:15px!important;color:var(--ink)!important}
+.seg{display:flex;gap:16px;flex-wrap:wrap}.seg label{display:flex;gap:6px;align-items:center;font-size:15px!important;color:var(--ink)!important}
 dialog{background:var(--p1);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 .mh{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--p1);z-index:2}
@@ -191,6 +210,25 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .int .panel{padding:14px}
 .pkgrow{display:grid;grid-template-columns:minmax(0,1.4fr) 120px 100px minmax(0,2fr) 36px;gap:6px;margin-bottom:6px}
 .pkgrow input,.pkgrow select{padding:7px 8px;background:var(--p2);border:1px solid var(--line);border-radius:6px;font-size:15px;width:100%}
+/* photos + plan */
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.phg figure{margin:0;background:var(--p2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.phg .pz{display:block;width:100%;padding:0;border:0;background:var(--p3);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.phg img{width:100%;height:100%;object-fit:cover;display:block}
+.phg figcaption{padding:8px 10px;font-size:13px;overflow-wrap:anywhere}
+.phg .pf{display:flex;gap:6px;padding:0 10px 10px;margin-top:auto;flex-wrap:wrap}
+.bigph{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:8px}
+.incl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0}
+.incl div{background:var(--p2);border-radius:8px;padding:10px 12px}
+.incl dt{color:var(--mute);font-size:13px}.incl dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.needs{list-style:none;margin:0;padding:0}
+.needs li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.needs li:first-child{border-top:0}
+.needs .bx{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--mute);display:grid;place-items:center;background:none;color:#06140c;padding:0}
+.needs button.bx{cursor:pointer}
+.needs .ok .bx{background:#3DD68C;border-color:#3DD68C}.needs .ok span{color:var(--mute);text-decoration:line-through}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:20px;text-align:center;margin-bottom:14px}
+.drop.over{border-color:var(--blue)}
 .auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(900px 500px at 70% -10%,rgba(72,143,246,.18),transparent 60%),var(--bg)}
 .authbox{width:min(420px,100%)}
 .authbox .lg{display:block;width:150px;margin:0 auto 22px}
@@ -271,9 +309,9 @@ const safeUrl=u=>{u=u||'';if(/^sb:/.test(u))return SIGNED[u.slice(3)]||'';return
 const STAGES=['Content Ideas','Script Writing','Ready to Film','Filming Scheduled','Filmed','Editing','Internal Review','Client Approval','Revisions Needed','Approved','Scheduled for Posting','Published'];
 const WSTAGES=['Planning','Design','Building','Client Review','Live','Maintenance'];
 const PLAT=['Facebook','Instagram','TikTok','YouTube','Google Business'];
-const COLS=['clients','videos','invoices','payments','expenses','posts','campaigns','gbp','sites','files','notes','events','activity','settings'];
+const COLS=['clients','videos','invoices','payments','expenses','posts','campaigns','gbp','sites','files','notes','events','activity','settings','insights'];
 const S=Object.fromEntries(COLS.map(c=>[c,[]]));
-const DEF={id:'agency',name:'508 Media Co',owner:'Drew',site:'https://www.508mediaco.com',email:'',phone:'',area:'Upstate, South Carolina',invPrefix:'508-2026-',invNext:8,editors:['Drew'],
+const DEF={id:'agency',name:'508 Media Co',owner:'Drew',site:'https://www.508mediaco.com',email:'drew@508mediaco.com',phone:'(864) 915-4071',area:'Upstate, South Carolina',invPrefix:'508-2026-',invNext:8,editors:['Drew'],
 packages:[{name:'Upstate Septic — Starter',type:'Monthly',price:600,inc:'2 shoots, 4 videos'},{name:'Upstate Septic — Growth',type:'Monthly',price:700,inc:'2 shoots, 6 videos + photo posts'},{name:'Upstate Septic — Pro',type:'Monthly',price:800,inc:'3 shoots, 8 videos + photos + monthly check-in'},{name:'Starter',type:'Monthly',price:990,inc:'4 reels + 1 shoot a month'},{name:'Growth',type:'Monthly',price:1650,inc:'8 reels + 2 shoots a month'},{name:'Pro',type:'Monthly',price:2250,inc:'12 reels + 2 shoots + 10 photos'},{name:'Single video',type:'One-time',price:400,inc:'One edited video'},{name:'Commercial',type:'One-time',price:900,inc:'Drone + spokesperson/VO + offer graphics'}]};
 const set=()=>({...DEF,...(S.settings.find(x=>x.id==='agency')||{})});
 
@@ -296,7 +334,7 @@ function logA(text,clientId){put('activity',{text,clientId:clientId||'',at:new D
   const a=[...S.activity].sort((x,y)=>(x.at||'')<(y.at||'')?1:-1);a.slice(400).forEach(x=>del('activity',x.id))}
 async function resolveSigned(){
   const paths=new Set();const add=u=>{if(/^sb:/.test(u||'')&&!SIGNED[u.slice(3)])paths.add(u.slice(3))};
-  S.files.forEach(f=>add(f.url));S.videos.forEach(v=>add(v.fileUrl));S.clients.forEach(c=>add(c.logo));S.posts.forEach(p=>add(p.media));S.campaigns.forEach(c=>add(c.creative));
+  S.files.forEach(f=>add(f.url));S.videos.forEach(v=>add(v.fileUrl));S.clients.forEach(c=>add(c.logo));S.posts.forEach(p=>{add(p.media);(p.mediaList||[]).forEach(add)});S.campaigns.forEach(c=>add(c.creative));
   if(!paths.size)return;const {data}=await sb.storage.from('files').createSignedUrls([...paths],60*60*6);
   (data||[]).forEach(d=>{if(d.signedUrl&&d.path)SIGNED[d.path]=d.signedUrl})}
 async function loadAll(){
@@ -304,12 +342,12 @@ async function loadAll(){
   for(;;){const {data,error}=await sb.from('records').select('id,col,data').range(from,from+999);if(error){toast('Could not load data: '+error.message,1);mode='local';break}all.push(...data);if(data.length<1000)break;from+=1000}
   COLS.forEach(c=>S[c]=[]);all.forEach(r=>{if(S[r.col])S[r.col].push({...r.data,id:r.id})});
   const pr=await sb.from('profiles').select('*').order('created_at',{ascending:false});PROFILES=pr.data||[];
-  await resolveSigned();if(mode!=='local')mode='db';queue()}
+  await loadSocial();await resolveSigned();if(mode!=='local')mode='db';queue()}
 async function loadPortal(){
   const {data,error}=await sb.rpc('portal_data');if(error){toast('Could not load your page: '+error.message,1);return}
   COLS.forEach(c=>S[c]=[]);if(!data)return;
   if(data.client)S.clients=[data.client];if(data.agency)S.settings=[data.agency];
-  ['videos','events','posts','invoices','payments','files'].forEach(c=>S[c]=data[c]||[]);
+  ['videos','events','posts','invoices','payments','files','insights','campaigns'].forEach(c=>S[c]=data[c]||[]);
   V.portalClient=data.client?.id||'';await resolveSigned();mode='db';queue()}
 const byId=(col,id)=>S[col].find(x=>x.id===id);
 const cname=id=>byId('clients',id)?.name||'—';
@@ -320,13 +358,14 @@ function invTotal(v){const sub=(v.lines||[]).reduce((s,l)=>s+num(l.qty||1)*num(l
 function invPaid(v){return S.payments.filter(p=>p.invoiceId===v.id).reduce((s,p)=>s+num(p.amount),0)}
 function invStatus(v){if(v.status==='Void')return 'Void';if(v.status==='Draft')return 'Draft';const t=invTotal(v),p=invPaid(v);if(t>0&&p>=t-0.005)return 'Paid';if(v.due&&v.due<TODAY)return 'Overdue';if(p>0)return 'Partial';return 'Open'}
 const invBal=v=>['Void','Draft'].includes(invStatus(v))?0:Math.max(0,invTotal(v)-invPaid(v));
-const stPill=s=>`<span class="pill ${({Paid:'good',Approved:'good',Published:'good',Active:'good',Live:'good',Current:'good',Overdue:'bad',Late:'bad','Revisions Needed':'bad',Former:'',Partial:'warn',Open:'blue',Due:'warn',Lead:'blue','Client Approval':'warn',Pending:'warn',Scheduled:'blue',Paused:'warn',Draft:''})[s]||''}">${esc(s||'—')}</span>`;
+const stPill=s=>`<span class="pill ${({Paid:'good',Approved:'good',Published:'good',Active:'good',Live:'good',Current:'good',Overdue:'bad',Late:'bad','Revisions Needed':'bad',Former:'',Partial:'warn',Open:'blue',Due:'warn',Lead:'blue','Client Approval':'warn',Pending:'warn',Scheduled:'blue',Paused:'warn',Draft:'',Publishing:'blue',Failed:'bad','Partly published':'warn'})[s]||''}">${esc(s||'—')}</span>`;
 function nextBill(c){ // next retainer due date on/after today
-  if(c.status!=='Active'||!num(c.monthly))return null;
+  if(c.status!=='Active'||!num(c.monthly)||(c.payStatus==='Not billed yet'&&!c.billingStart))return null;
   const day=Math.min(28,Math.max(1,num(c.billingDay)||1));let d=pd(TODAY);d.setDate(day);
   if(ds(d)<TODAY)d.setMonth(d.getMonth()+1);
   let s=ds(d);if(c.billingStart&&s<c.billingStart){const b=pd(c.billingStart);b.setDate(day);if(ds(b)<c.billingStart)b.setMonth(b.getMonth()+1);s=ds(b)}
   return s}
+const introOver=c=>num(c.regular)>num(c.monthly)&&num(c.introMonths)>0&&S.invoices.filter(v=>v.clientId===c.id&&v.kind==='Retainer'&&!['Void','Draft'].includes(v.status)).length>=num(c.introMonths);
 function retainerInvoiced(c,dateStr){return S.invoices.some(v=>v.clientId===c.id&&v.kind==='Retainer'&&v.period===dateStr.slice(0,7))}
 const mrr=()=>S.clients.filter(c=>c.status==='Active').reduce((s,c)=>s+num(c.monthly),0);
 const paidIn=k=>S.payments.filter(p=>(p.date||'').startsWith(k));
@@ -342,6 +381,7 @@ function alerts(){
   const A=[];const in7=addD(TODAY,7),in30=addD(TODAY,30);
   S.invoices.forEach(v=>{const s=invStatus(v),b=invBal(v);if(s==='Overdue')A.push({lv:'bad',ic:'money',t:`Overdue: ${v.number||'invoice'} · ${money(b)}`,s:`${cname(v.clientId)} · due ${fd(v.due)}`,go:'billing'});else if(b>0&&v.due&&v.due<=in7&&s!=='Draft')A.push({lv:'warn',ic:'money',t:`Invoice due ${fd(v.due)} · ${money(b)}`,s:cname(v.clientId),go:'billing'})});
   S.clients.forEach(c=>{const n=nextBill(c);if(n&&n<=in7&&!retainerInvoiced(c,n))A.push({lv:'warn',ic:'money',t:`Retainer due ${fd(n)} · ${money(c.monthly)}`,s:`${c.name} · no invoice made yet`,go:'billing'});
+    if(introOver(c))A.push({lv:'warn',ic:'money',t:`Intro price is up: ${c.name}`,s:`Change Monthly amount from ${money(c.monthly)} to ${money(c.regular)} before the next invoice`,go:'client-'+c.id});
     if(c.renewal&&c.renewal>=TODAY&&c.renewal<=in30)A.push({lv:'blue',ic:'cal',t:`Contract renewal ${fd(c.renewal)}`,s:c.name,go:'client-'+c.id})});
   upcomingShoots(3).forEach(e=>A.push({lv:'blue',ic:'cam',t:`Shoot ${e.date===TODAY?'today':fd(e.date)}: ${e.title}`,s:cname(e.clientId),go:'calendar'}));
   S.videos.forEach(v=>{if(v.stage==='Client Approval')A.push({lv:'warn',ic:'vid',t:`Waiting on client approval: ${v.title}`,s:cname(v.clientId),go:'production'});
@@ -381,15 +421,15 @@ const NAV=[['overview','Overview','home'],['clients','Clients','users'],['portal
 /* ---------- form schemas ---------- */
 const F=(k,l,t='text',o={})=>({k,l,t,...o});
 const SCH={
-clients:{title:'client',f:[F('name','Business name','text',{req:1}),F('status','Status','sel',{o:['Active','Lead','Paused','Former'],def:'Active'}),F('contact','Main contact'),F('phone','Phone','tel'),F('email','Email','email'),F('website','Website','url'),F('address','Business address','text',{w:1}),F('industry','Industry'),F('social','Social links (one per line)','area',{w:1}),F('metaAdAccount','Meta ad account ID (numbers after act=)','text'),F('package','Monthly package','pkg'),F('monthly','Monthly amount ($)','num'),F('billingDay','Billing day of month (1–28)','num',{def:1}),F('billingStart','First retainer due date','date'),F('start','Contract start','date'),F('renewal','Contract renewal','date'),F('payStatus','Payment status (manual)','sel',{o:['Current','Due','Late','Not billed yet']}),F('logo','Logo (link or upload)','asset',{w:1,accept:'image/*'}),F('hashtags','Saved hashtag sets','area',{w:1}),F('notes','Client notes','area',{w:1})]},
+clients:{title:'client',f:[F('name','Business name','text',{req:1}),F('status','Status','sel',{o:['Active','Lead','Paused','Former'],def:'Active'}),F('contact','Main contact'),F('phone','Phone','tel'),F('email','Email','email'),F('website','Website','url'),F('address','Business address','text',{w:1}),F('industry','Industry'),F('social','Social links (one per line)','area',{w:1}),F('metaAdAccount','Meta ad account ID (numbers after act=)','text'),F('package','Monthly package','pkg'),F('monthly','Monthly amount ($)','num'),F('regular','Regular price after intro ($)','num'),F('introMonths','Intro price lasts (months)','num'),F('priceNote','Price note (client sees this)','text',{w:1}),F('includes','What the plan includes, one per line as  Label: detail  (client sees this)','area',{w:1,big:1}),F('needs','What you need from them, one per line. Start a finished line with [x] (client sees this)','area',{w:1,big:1}),F('tgtShoots','Shoots per month (goal)'),F('tgtVideos','Videos per month (goal)'),F('tgtPosts','Posts per month (goal)'),F('billingDay','Billing day of month (1–28)','num',{def:1}),F('billingStart','First retainer due date','date'),F('start','Contract start','date'),F('renewal','Contract renewal','date'),F('payStatus','Payment status (manual)','sel',{o:['Current','Due','Late','Not billed yet']}),F('logo','Logo (link or upload)','asset',{w:1,accept:'image/*'}),F('hashtags','Saved hashtag sets','area',{w:1}),F('notes','Client notes','area',{w:1})]},
 videos:{title:'video',f:[F('title','Video title','text',{req:1,w:1}),F('clientId','Client','client',{req:1}),F('stage','Stage','stage',{def:'Content Ideas'}),F('format','Format','sel',{o:['16:9','9:16','1:1','4:5']}),F('editor','Editor','editor'),F('shoot','Shoot date','date'),F('due','Due date','date'),F('platforms','Publishing platforms','multi',{o:PLAT,w:1}),F('description','Description','area',{w:1}),F('script','Script','area',{w:1,big:1}),F('fileUrl','Video file (link or upload)','asset',{w:1,accept:'video/*'}),F('approval','Approval status','sel',{o:['Not sent','Pending','Approved','Revisions requested']}),F('revNotes','Internal revision notes','area',{w:1})]},
 events:{title:'calendar item',f:[F('title','Title','text',{req:1,w:1}),F('type','Type','sel',{o:['Shoot','Meeting','Away','Deadline','Other'],def:'Shoot'}),F('clientId','Client','client'),F('date','Date','date',{req:1}),F('end','End date (optional)','date'),F('time','Time','time'),F('location','Location'),F('notes','Notes','area',{w:1})]},
 posts:{title:'post',f:[F('clientId','Client','client',{req:1}),F('date','Post date','date',{req:1}),F('time','Time','time'),F('status','Status','sel',{o:['Idea','Drafted','Scheduled','Published'],def:'Drafted'}),F('platforms','Platforms','multi',{o:PLAT,w:1}),F('title','Internal title','text',{w:1}),F('caption','Caption','area',{w:1}),F('hashtags','Hashtags','area',{w:1}),F('description','Post description / notes','area',{w:1}),F('media','Media (link or upload)','asset',{w:1}),F('videoId','Linked video','video'),F('views','Views','num'),F('reach','Reach','num'),F('likes','Likes','num'),F('comments','Comments','num'),F('shares','Shares','num'),F('saves','Saves','num')]},
-campaigns:{title:'campaign',f:[F('name','Campaign name','text',{req:1,w:1}),F('clientId','Client','client',{req:1}),F('objective','Objective','sel',{o:['Leads','Traffic','Awareness','Engagement','Sales','Messages']}),F('status','Status','sel',{o:['Planning','Active','Paused','Completed'],def:'Planning'}),F('budget','Budget ($)','num'),F('budgetType','Budget type','sel',{o:['Lifetime','Daily']}),F('start','Start','date'),F('end','End','date'),F('creative','Ad creative (link or upload)','asset',{w:1}),F('copy','Ad copy','area',{w:1}),F('audience','Target audience','area',{w:1}),F('impressions','Impressions','num'),F('reach','Reach','num'),F('clicks','Clicks','num'),F('leads','Leads','num'),F('spend','Ad spend ($)','num'),F('revenue','Revenue attributed ($)','num')]},
+campaigns:{title:'campaign',f:[F('name','Campaign name','text',{req:1,w:1}),F('clientId','Client','client',{req:1}),F('objective','Objective','sel',{o:['Leads','Traffic','Awareness','Engagement','Sales','Messages']}),F('status','Status','sel',{o:['Planning','Active','Paused','Completed'],def:'Planning'}),F('budget','Budget ($)','num'),F('budgetType','Budget type','sel',{o:['Lifetime','Daily']}),F('start','Start','date'),F('end','End','date'),F('creative','Ad creative (link or upload)','asset',{w:1}),F('copy','Ad copy','area',{w:1}),F('audience','Target audience','area',{w:1}),F('impressions','Impressions','num'),F('reach','Reach','num'),F('clicks','Clicks','num'),F('leads','Leads','num'),F('spend','Ad spend ($)','num'),F('jobs','Jobs booked from these leads','num'),F('revenue','Work booked ($)','num')]},
 gbp:{title:'monthly profile log',f:[F('clientId','Client','client',{req:1}),F('month','Month','month',{req:1}),F('posts','Posts published','num'),F('photos','Photos uploaded','num'),F('reviews','New reviews','num'),F('rating','Average rating','num'),F('unanswered','Reviews not yet answered','num'),F('websiteClicks','Website clicks','num'),F('calls','Phone calls','num'),F('directions','Direction requests','num'),F('updates','Profile updates made','area',{w:1}),F('info','Profile info (hours, categories, services)','area',{w:1}),F('notes','Notes','area',{w:1})]},
 sites:{title:'website project',f:[F('clientId','Client','client',{req:1}),F('url','Website URL','url'),F('platform','Platform','sel',{o:['Squarespace','WordPress','Wix','Shopify','Webflow','GitHub Pages','Custom','Other']}),F('status','Status','sel',{o:WSTAGES,def:'Planning'}),F('domain','Domain registrar / renewal'),F('hosting','Hosting'),F('launch','Launch date','date'),F('pages','Pages being built','area',{w:1}),F('requests','Requested changes','area',{w:1}),F('completed','Completed updates','area',{w:1}),F('maint','Maintenance requests','area',{w:1})]},
 expenses:{title:'expense',f:[F('date','Date','date',{req:1,def:TODAY}),F('amount','Amount ($)','num',{req:1}),F('category','Category','sel',{o:['Gear','Software','Music & assets','Travel / fuel','Contractor','Marketing','Storage','Other']}),F('vendor','Vendor'),F('clientId','For client (optional)','client'),F('notes','Notes','area',{w:1})]},
-files:{title:'file',f:[F('name','File name','text',{req:1,w:1}),F('clientId','Client','client',{req:1}),F('folder','Folder','sel',{o:['Videos','Photos','Scripts','Documents','Brand','Deliverables','Raw footage']}),F('url','File (link or upload)','asset',{w:1,req:1}),F('shared','Visible to client in portal','check'),F('notes','Notes','area',{w:1})]},
+files:{title:'file',f:[F('name','File name','text',{req:1,w:1}),F('clientId','Client','client',{req:1}),F('folder','Folder','sel',{o:['Videos','Photos','Scripts','Documents','Brand','Deliverables','Raw footage']}),F('url','File (link or upload)','asset',{w:1,req:1}),F('caption','Caption (shown under a photo)','text',{w:1}),F('shared','Visible to client in portal','check'),F('notes','Private notes','area',{w:1})]},
 notes:{title:'note',f:[F('clientId','Client','client'),F('type','Type','sel',{o:['Internal note','Client request','Project update','Conversation','Follow-up'],def:'Internal note'}),F('text','Note','area',{w:1,req:1}),F('due','Follow-up date','date'),F('done','Done','check')]},
 payments:{title:'payment record',f:[F('invoiceId','Invoice','invoice',{req:1}),F('amount','Amount ($)','num',{req:1}),F('date','Date received','date',{req:1,def:TODAY}),F('method','Method','sel',{o:['Cash','Check','Zelle','Venmo','Cash App','Card (outside Square)','Other']}),F('notes','Notes','text',{w:1})]},
 invoices:{title:'invoice',f:[F('number','Invoice #','text',{req:1}),F('clientId','Client','client',{req:1}),F('kind','Type','sel',{o:['Retainer','One-time','Custom'],def:'One-time'}),F('status','Status','sel',{o:['Sent','Draft','Void'],def:'Sent'}),F('issued','Issue date','date',{def:TODAY}),F('due','Due date','date'),F('period','Retainer month (YYYY-MM)','month'),F('lines','Line items','lines',{w:1}),F('discount','Discount ($)','num'),F('tax','Tax ($)','num'),F('notes','Notes on invoice','area',{w:1})]}
@@ -398,7 +438,7 @@ invoices:{title:'invoice',f:[F('number','Invoice #','text',{req:1}),F('clientId'
 /* ---------- routing / state ---------- */
 const V={route:'overview',cfilter:'',vClient:'',calMonth:TODAY.slice(0,7),calView:'month',calClient:'',ctab:'summary',portalClient:'',repClient:'',repMonth:months(2)[0],socClient:'',socView:'list',btab:'invoices',fClient:'',nClient:'',nType:''};
 try{const s=JSON.parse(localStorage.getItem('508os-view')||'{}');['calView','socView'].forEach(k=>{if(s[k])V[k]=s[k]})}catch(e){}
-function readHash(){let h=location.hash.slice(1);const ex=/^ad-example-(.+)$/.exec(h);if(ex){V.adsDemo=true;V.adsDemoClient=decodeURIComponent(ex[1]);h='ads'}V.route=(!h||/[=&]/.test(h))?'overview':h;}
+function readHash(){let h=location.hash.slice(1);const sq=/^social\?(.*)$/.exec(h);if(sq){const q=new URLSearchParams(sq[1]);V.connectMsg={ok:q.get('connected'),err:q.get('connect_error'),pages:q.get('pages'),ig:q.get('ig'),locations:q.get('locations')};h='social';history.replaceState(null,'','#social')}const ex=/^ad-example-(.+)$/.exec(h);if(ex){V.adsDemo=true;V.adsDemoClient=decodeURIComponent(ex[1]);h='ads'}V.route=(!h||/[=&]/.test(h))?'overview':h;}
 window.addEventListener('hashchange',()=>{if(/access_token|type=/.test(location.hash))return;readHash();$('#side').classList.remove('open');window.scrollTo(0,0);render()});
 const go=r=>{if(location.hash.slice(1)===r)render();else location.hash=r};
 
@@ -494,11 +534,47 @@ VIEWS.clients=()=>{
   `<div class="filters"><select id="cf">${opt(['Active','Lead','Paused','Former'],q,'All statuses')}</select></div>`+
   table([{l:'Business',f:c=>`<div class="cl">${logoEl(c)}<div><b>${esc(c.name)}</b><div class="mut small">${esc(c.industry||'')}</div></div></div>`},{l:'Status',f:c=>stPill(c.status)},{l:'Contact',f:c=>`${esc(c.contact||'—')}<div class="mut small">${esc(c.phone||'')}</div>`},{l:'Package',f:c=>esc(c.package||'—')},{l:'Monthly',n:1,f:c=>num(c.monthly)?money(c.monthly):'—'},{l:'Next payment',f:c=>{const n=nextBill(c);return n?fd(n):'—'}},{l:'Balance',n:1,f:c=>{const b=S.invoices.filter(v=>v.clientId===c.id).reduce((s,v)=>s+invBal(v),0);return b?`<span class="${S.invoices.some(v=>v.clientId===c.id&&invStatus(v)==='Overdue')?'late':''}">${money(b)}</span>`:'$0'}}],list,{click:c=>'go|client-'+c.id,empty:'No clients yet. Add your first one.'})};
 
+/* plan, setup checklist + photos (admin tabs, reused on the client's page) */
+const isPhoto=f=>f.folder==='Photos'&&!!f.url&&(/^sb:/.test(f.url)||/\.(jpe?g|png|webp|gif)(\?|$)/i.test(f.url));
+const photosOf=(cid,shared)=>S.files.filter(f=>f.clientId===cid&&isPhoto(f)&&(!shared||f.shared)).sort((a,b)=>(a.createdAt||'')<(b.createdAt||'')?1:-1);
+const inclOf=c=>String(c.includes||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:['',l]});
+const needsOf=c=>String(c.needs||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>({done:/^\[x\]/i.test(l),t:l.replace(/^\[[ x]?\]\s*/i,'')}));
+const inclHtml=c=>`<dl class="incl">${inclOf(c).map(([a,b])=>`<div>${a?`<dt>${esc(a)}</dt>`:''}<dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+const needsHtml=(c,edit)=>`<ul class="needs">${needsOf(c).map((n,i)=>({...n,i})).sort((a,b)=>a.done-b.done).map(n=>`<li class="${n.done?'ok':''}">${edit?`<button class="bx" data-act="need|${esc(c.id)}|${n.i}" aria-pressed="${n.done}" aria-label="${n.done?'Mark not done':'Mark done'}: ${esc(n.t)}">${n.done?ic('ok',14):''}</button>`:`<i class="bx">${n.done?ic('ok',14):''}</i>`}<span>${esc(n.t)}</span></li>`).join('')}</ul>`;
+const photoGrid=(rows,edit)=>`<div class="phg">${rows.map(f=>{const u=safeUrl(f.url);const cap=f.caption||(edit?f.name:'');return `<figure><button class="pz" data-act="photo|${esc(f.id)}" aria-label="Open photo${cap?': '+esc(cap):''}">${u?`<img src="${esc(u)}" alt="${esc(cap)}" loading="lazy">`:''}</button>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}${edit?`<div class="pf"><button class="btn sm ${f.shared?'good':''}" data-act="phshare|${esc(f.id)}">${f.shared?'✓ Client sees it':'Private'}</button><button class="btn sm ghost" data-act="${ed('files',f.id)}">Edit</button></div>`:''}</figure>`}).join('')}</div>`;
+function planTab(c){const mk=TODAY.slice(0,7);const id=c.id;const n=needsOf(c);const r=reportData(id,mk);
+  const shot=S.events.filter(e=>e.clientId===id&&e.type==='Shoot'&&(e.date||'').startsWith(mk));
+  const meter=(l,v,t,extra='')=>`<div style="margin-bottom:14px"><div class="row small"><b>${l}</b><span class="sp1"></span><span>${v}${t?' of '+esc(t):''}</span></div><div class="bar"><i style="width:${num(t)?Math.min(100,v/num(t)*100):0}%"></i></div>${extra?`<div class="src">${extra}</div>`:''}</div>`;
+  const inv=S.invoices.filter(v=>v.clientId===id&&v.kind==='Retainer'&&v.status!=='Void');
+  return `<div class="grid g2"><section class="panel"><div class="ph"><h2>What you need from ${esc((c.contact||'them').split(' ')[0])}</h2><span class="mut small">${n.filter(x=>x.done).length} of ${n.length} in</span></div>${n.length?needsHtml(c,1)+`<p class="src">Tick them off as they come in. The client sees this same list.</p>`:'<div class="empty">Nothing listed. Add lines under Edit → What you need from them.</div>'}</section>
+  <section class="panel"><div class="ph"><h2>${esc(ymLabel(mk))} so far</h2><span class="pill">Only you see this</span></div>
+   ${meter('Shoots done',shot.filter(e=>e.date<=TODAY).length,c.tgtShoots,shot.filter(e=>e.date>TODAY).length?`${shot.filter(e=>e.date>TODAY).length} more booked this month`:'')}
+   ${meter('Videos delivered',S.videos.filter(v=>v.clientId===id&&(v.publishedAt||v.approvedAt||'').startsWith(mk)).length,c.tgtVideos)}${meter('Posts published',r.posts.length,c.tgtPosts)}
+   <h3 class="mt">Money</h3><div class="stat3"><div><span>Price now</span><b>${num(c.monthly)?money(c.monthly):'—'}</b></div><div><span>After the intro</span><b>${num(c.regular)?money(c.regular):'—'}</b></div><div><span>Months invoiced</span><b>${inv.filter(v=>v.status!=='Draft').length}${num(c.introMonths)?' / '+num(c.introMonths)+' intro':''}</b></div></div>
+   ${inv.filter(v=>v.status==='Draft').map(v=>`<div class="rev row"><span>Draft invoice <b>${esc(v.number)}</b> · ${money2(invTotal(v))}</span><span class="sp1"></span><button class="btn sm" data-act="inv|${esc(v.id)}">Open</button></div>`).join('')}</section></div>
+  <section class="panel mt"><div class="ph"><h2>Your to-do list</h2><span class="pill">Only you see this</span><span class="sp1"></span>${newBtn('notes','To-do',JSON.stringify({clientId:id,type:'Follow-up'}))}</div>${noteList(S.notes.filter(x=>x.clientId===id&&x.type==='Follow-up'&&!x.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),1)}</section>
+  <section class="panel mt"><div class="ph"><h2>What the plan includes</h2><button class="btn sm" data-act="${ed('clients',id)}">Edit</button></div>${inclOf(c).length?inclHtml(c):'<div class="empty">Add lines under Edit → What the plan includes.</div>'}${c.priceNote?`<p class="mut">${esc(c.priceNote)}</p>`:''}</section>`}
+function photoTab(c){const rows=photosOf(c.id);const hid=rows.filter(f=>!f.shared).length;const who=esc((c.contact||'client').split(' ')[0]);
+  return `<div class="drop" id="phdrop" data-cid="${esc(c.id)}"><p style="margin:0 0 10px"><b>Drop photos here</b>, or</p><label class="btn pri" style="cursor:pointer">Choose photos<input type="file" hidden multiple accept="image/*" data-ph="${esc(c.id)}"></label>
+   <p style="margin:12px 0 0"><label><input type="checkbox" id="ph-share"${V.phShare===false?'':' checked'}> Show to ${who} right away</label></p><p class="src" id="ph-st" role="status">${esc(V.phMsg||'JPG or PNG. Photos are shrunk to web size on the way up, and location info is removed.')}</p></div>
+  ${rows.length?`<div class="row" style="margin-bottom:12px"><span class="mut">${rows.length-hid} visible to ${who} · ${hid} private</span><span class="sp1"></span>${hid?`<button class="btn sm" data-act="phall|${esc(c.id)}">Show all to ${who}</button>`:''}</div>${photoGrid(rows,1)}`:'<div class="empty">No photos yet.</div>'}`}
+async function webPhoto(f){let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){throw new Error(`${f.name} can't be opened here. Save it as a JPG and try again.`)}
+  const k=Math.min(1,2400/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bm,0,0,cv.width,cv.height);bm.close();
+  return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Could not read '+f.name)),'image/jpeg',.88))}
+let phBusy=false;
+async function photoUpload(cid,files){if(phBusy||!files.length)return;phBusy=true;const share=document.getElementById('ph-share')?.checked!==false;V.phShare=share;let n=0;const bad=[];
+  const say=m=>{V.phMsg=m;const s=document.getElementById('ph-st');if(s)s.textContent=m};
+  for(const [i,f] of files.entries()){say(`Uploading ${i+1} of ${files.length}…`);
+    try{const b=await webPhoto(f);const path=`${cid}/photos/${uid()}.jpg`;const {error}=await sb.storage.from('files').upload(path,b,{contentType:'image/jpeg'});if(error)throw new Error(`${f.name}: ${error.message}`);
+      const {data}=await sb.storage.from('files').createSignedUrl(path,60*60*6);if(data?.signedUrl)SIGNED[path]=data.signedUrl;
+      await put('files',{name:f.name.replace(/\.[^.]+$/,''),clientId:cid,folder:'Photos',url:'sb:'+path,shared:share});n++}catch(e){bad.push(e.message)}}
+  phBusy=false;if(n)logA(`Added ${n} photo${n>1?'s':''}`,cid);say(`${n} photo${n===1?'':'s'} added${share?'':' (private)'}.${bad.length?' Not added: '+bad.join(' · '):''}`);if(bad.length)toast(`${bad.length} photo${bad.length>1?'s':''} didn't upload`,1)}
+
 function clientView(id){
   const c=byId('clients',id);if(!c)return head('Client not found','',`<a class="btn" href="#clients">Back to clients</a>`);
   const vids=S.videos.filter(v=>v.clientId===id),inv=S.invoices.filter(v=>v.clientId===id),pay=S.payments.filter(p=>byId('invoices',p.invoiceId)?.clientId===id);
   const bal=inv.reduce((s,v)=>s+invBal(v),0);const nb=nextBill(c);const ns=upcomingShoots(365).find(e=>e.clientId===id);
-  const tabs=[['summary','Summary'],['videos','Videos'],['content','Content'],['billing','Billing'],['files','Files'],['notes','Communication'],['growth','Ads · GBP · Website']];
+  const tabs=[['summary','Summary'],['plan','Plan & setup'],['photos',`Photos (${photosOf(id).length})`],['videos','Videos'],['content','Content'],['billing','Billing'],['files','Files'],['notes','Communication'],['growth','Ads · GBP · Website']];
   let body='';const t=V.ctab;
   if(t==='summary'){body=`<div class="grid g2"><section class="panel"><div class="ph"><h2>Profile</h2><button class="btn sm" data-act="${ed('clients',id)}">Edit</button></div><dl class="dl">
    ${[['Status',stPill(c.status)],['Main contact',esc(c.contact||'—')],['Phone',esc(c.phone||'—')],['Email',esc(c.email||'—')],['Address',esc(c.address||'—')],['Website',safeUrl(c.website)?`<a href="${esc(c.website)}">${esc(c.website)}</a>`:esc(c.website||'—')],['Industry',esc(c.industry||'—')],['Social',esc(c.social||'—').replace(/\n/g,'<br>')],['Contract',`${fd(c.start)} → renews ${fd(c.renewal)}`],['Package',esc(c.package||'—')+(num(c.monthly)?` · ${money(c.monthly)}/mo`:'')],['Billing',num(c.monthly)?`Day ${esc(c.billingDay||1)} each month${c.billingStart?` · first due ${fd(c.billingStart)}`:''}`:'—'],['Payment status',esc(c.payStatus||'—')]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
@@ -506,10 +582,12 @@ function clientView(id){
    <section class="panel"><h2>At a glance</h2><div class="stat3"><div><span>Balance due</span><b class="${bal?'late':''}">${money(bal)}</b></div><div><span>Next retainer</span><b>${nb?fd(nb):'—'}</b></div><div><span>Next shoot</span><b>${ns?fd(ns.date):'—'}</b></div><div><span>Videos in progress</span><b>${vids.filter(v=>v.stage!=='Published').length}</b></div><div><span>Published</span><b>${vids.filter(v=>v.stage==='Published').length}</b></div><div><span>Paid to date</span><b>${money(pay.reduce((s,p)=>s+num(p.amount),0))}</b></div></div>
    <h3 class="mt">Latest activity</h3>${(()=>{const a=[...S.activity.filter(x=>x.clientId===id),...S.notes.filter(n=>n.clientId===id).map(n=>({text:n.type+': '+n.text,at:n.createdAt}))].sort((x,y)=>(x.at<y.at?1:-1)).slice(0,6);return a.length?`<ul class="brief">${a.map(x=>`<li><span class="dot">${ic('ok')}</span><div><b>${esc(String(x.text).slice(0,90))}</b><small>${esc(new Date(x.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</small></div><span></span></li>`).join('')}</ul>`:'<div class="empty">No activity yet.</div>'})()}
    <div class="row mt"><a class="btn sm" href="#portal" data-act="portalas|${id}">Preview their portal</a><button class="btn sm" data-act="report|${id}">Monthly report</button></div></section></div>`}
+  if(t==='plan')body=planTab(c);
+  if(t==='photos')body=photoTab(c);
   if(t==='videos')body=`<div class="ph" style="margin-bottom:12px">${newBtn('videos','Video',JSON.stringify({clientId:id}))}</div>`+vidTable(vids);
   if(t==='content')body=`<div class="row" style="margin-bottom:12px">${newBtn('posts','Post',JSON.stringify({clientId:id}))}<button class="btn" data-act="new" data-col="events" data-pre="${esc(JSON.stringify({clientId:id,type:'Shoot'}))}">+ Shoot</button></div>`+postTable(S.posts.filter(p=>p.clientId===id))+`<h3 class="mt" style="margin-bottom:8px">Shoots & meetings</h3>`+table([{l:'Date',f:e=>fd(e.date)},{l:'Type',f:e=>esc(e.type)},{l:'Title',f:e=>esc(e.title)},{l:'Location',f:e=>esc(e.location||'')}],S.events.filter(e=>e.clientId===id).sort((a,b)=>a.date<b.date?1:-1),{click:e=>ed('events',e.id)})+(c.hashtags?`<h3 class="mt">Saved hashtags</h3><p class="mut" style="white-space:pre-wrap">${esc(c.hashtags)}</p>`:'');
   if(t==='billing')body=`<div class="row" style="margin-bottom:12px">${newBtn('invoices','Invoice',JSON.stringify({clientId:id}))}</div>`+invTable(inv)+`<h3 class="mt" style="margin-bottom:8px">Payment history</h3>`+payTable(pay);
-  if(t==='files')body=`<div class="row" style="margin-bottom:12px">${newBtn('files','File',JSON.stringify({clientId:id}))}</div>`+fileTable(S.files.filter(f=>f.clientId===id));
+  if(t==='files')body=`<div class="row" style="margin-bottom:12px">${newBtn('files','File',JSON.stringify({clientId:id}))}</div>`+fileTable(S.files.filter(f=>f.clientId===id&&!isPhoto(f)));
   if(t==='notes')body=`<div class="row" style="margin-bottom:12px">${newBtn('notes','Note',JSON.stringify({clientId:id}))}</div>`+noteList(S.notes.filter(n=>n.clientId===id));
   if(t==='growth'){const cs=S.campaigns.filter(x=>x.clientId===id),gs=S.gbp.filter(x=>x.clientId===id),ws=S.sites.filter(x=>x.clientId===id);
     body=`<h3 style="margin-bottom:8px">Ad campaigns</h3>${campTable(cs)}<h3 class="mt" style="margin-bottom:8px">Google Business Profile</h3>${gbpTable(gs)}<h3 class="mt" style="margin-bottom:8px">Website</h3>${siteTable(ws)}<div class="row mt"><button class="btn" data-act="adsdemofor|${esc(id)}">See ad example</button>${newBtn('campaigns','Campaign',JSON.stringify({clientId:id}))}${newBtn('gbp','GBP month',JSON.stringify({clientId:id,month:TODAY.slice(0,7)}))}${newBtn('sites','Website',JSON.stringify({clientId:id}))}</div>`}
@@ -517,11 +595,11 @@ function clientView(id){
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${t===k?'on':''}" data-act="ctab|${k}">${l}</button>`).join('')}</div>${body}`}
 
 const vidTable=rows=>table([{l:'Video',f:v=>`<b>${esc(v.title)}</b><div class="mut small">${esc(cname(v.clientId))} · ${esc(v.format||'')}</div>`},{l:'Stage',f:v=>stPill(v.stage)},{l:'Shoot',f:v=>fd(v.shoot)},{l:'Due',f:v=>`<span class="${vidLate(v)?'late':''}">${fd(v.due)}</span>`},{l:'Editor',f:v=>esc(v.editor||'')}],rows.sort((a,b)=>STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage)),{click:v=>ed('videos',v.id),empty:'No videos yet.'});
-const postTable=rows=>table([{l:'Date',f:p=>`${fd(p.date)}${p.time?` <span class="mut small">${esc(p.time)}</span>`:''}`},{l:'Client',f:p=>esc(cname(p.clientId))},{l:'Platforms',f:p=>(p.platforms||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join(' ')},{l:'Post',f:p=>esc(String(p.title||p.caption||'').slice(0,80))},{l:'Status',f:p=>stPill(p.status)},{l:'Views',n:1,f:p=>p.views?num(p.views).toLocaleString():'—'}],rows.sort((a,b)=>a.date<b.date?-1:1),{click:p=>ed('posts',p.id),empty:'No posts planned yet.'});
+const postTable=rows=>table([{l:'Date',f:p=>`${fd(p.date)}${p.time?` <span class="mut small">${esc(p.time)}</span>`:''}`},{l:'Client',f:p=>esc(cname(p.clientId))},{l:'Platforms',f:p=>(p.platforms||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join(' ')},{l:'Post',f:p=>esc(String(p.title||p.caption||'').slice(0,80))},{l:'Status',f:p=>stPill(p.status)},{l:'Views',n:1,f:p=>p.views?num(p.views).toLocaleString():'—'}],rows.sort((a,b)=>a.date<b.date?-1:1),{click:p=>postAct(p),empty:'No posts planned yet.'});
 const invTable=rows=>table([{l:'Invoice',f:v=>`<b>${esc(v.number||'—')}</b><div class="mut small">${esc(v.kind||'')}${v.period?' · '+esc(ymLabel(v.period)):''}</div>`},{l:'Client',f:v=>esc(cname(v.clientId))},{l:'Issued',f:v=>fd(v.issued)},{l:'Due',f:v=>fd(v.due)},{l:'Status',f:v=>stPill(invStatus(v))},{l:'Total',n:1,f:v=>money2(invTotal(v))},{l:'Balance',n:1,f:v=>money2(invBal(v))}],rows.sort((a,b)=>(a.issued||'')<(b.issued||'')?1:-1),{click:v=>'inv|'+v.id,empty:'No invoices yet.'});
 const payTable=rows=>table([{l:'Date',f:p=>fd(p.date)},{l:'Invoice',f:p=>esc(byId('invoices',p.invoiceId)?.number||'—')},{l:'Client',f:p=>esc(cname(byId('invoices',p.invoiceId)?.clientId))},{l:'Method',f:p=>esc(p.method||'')},{l:'Source',f:p=>p.source==='square'?'<span class="pill good">Square (verified)</span>':'<span class="pill">Manual record</span>'},{l:'Amount',n:1,f:p=>money2(p.amount)}],rows.sort((a,b)=>a.date<b.date?1:-1),{click:p=>ed('payments',p.id),empty:'No payments recorded.'});
 const fileTable=rows=>table([{l:'File',f:f=>`<b>${esc(f.name)}</b><div class="mut small">${esc(f.folder||'')}</div>`},{l:'Client',f:f=>esc(cname(f.clientId))},{l:'Where',f:f=>/^sb:/.test(f.url||'')?'<span class="tag">Uploaded here</span>':'<span class="tag">External link</span>'},{l:'In portal',f:f=>f.shared?'<span class="pill good">Shared</span>':'<span class="pill">Private</span>'},{l:'',f:f=>safeUrl(f.url)?`<a class="btn sm" href="${esc(f.url)}" target="_blank" rel="noopener" data-stop="1">Open</a>`:''}],rows.sort((a,b)=>a.name.localeCompare(b.name)),{click:f=>ed('files',f.id),empty:'No files yet.'});
-const noteList=rows=>rows.length?`<ul class="brief">${rows.sort((a,b)=>(a.createdAt<b.createdAt?1:-1)).map(n=>`<li><span class="dot ${n.type==='Client request'?'blue':n.type==='Follow-up'?'warn':''}">${ic('msg')}</span><div data-act="${ed('notes',n.id)}" style="cursor:pointer"><b style="white-space:pre-wrap">${esc(n.text)}</b><small>${esc(n.type)} · ${esc(cname(n.clientId))} · ${esc(new Date(n.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}${n.due?' · follow up '+esc(fd(n.due)):''}${n.by?' · from '+esc(n.by):''}</small></div>${n.type==='Follow-up'||n.type==='Client request'?`<button class="btn sm ${n.done?'':'good'}" data-act="done|${n.id}">${n.done?'Reopen':'Done'}</button>`:'<span></span>'}</li>`).join('')}</ul>`:'<div class="empty">No notes yet.</div>';
+const noteList=(rows,keep)=>rows.length?`<ul class="brief">${(keep?rows:rows.sort((a,b)=>(a.createdAt<b.createdAt?1:-1))).map(n=>`<li><span class="dot ${n.type==='Client request'?'blue':n.type==='Follow-up'?'warn':''}">${ic('msg')}</span><div data-act="${ed('notes',n.id)}" style="cursor:pointer"><b style="white-space:pre-wrap">${esc(n.text)}</b><small>${esc(n.type)} · ${esc(cname(n.clientId))} · ${esc(new Date(n.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}${n.due?' · follow up '+esc(fd(n.due)):''}${n.by?' · from '+esc(n.by):''}</small></div>${n.type==='Follow-up'||n.type==='Client request'?`<button class="btn sm ${n.done?'':'good'}" data-act="done|${n.id}">${n.done?'Reopen':'Done'}</button>`:'<span></span>'}</li>`).join('')}</ul>`:'<div class="empty">No notes yet.</div>';
 const campMetrics=c=>{const sp=num(c.spend),cl=num(c.clicks),im=num(c.impressions),ld=num(c.leads),rv=num(c.revenue);return {cpl:ld?sp/ld:null,ctr:im?cl/im*100:null,cvr:cl?ld/cl*100:null,roas:sp&&rv?rv/sp:null}};
 const metaSt=()=>S.settings.find(x=>x.id==='metaSync');const metaLive=()=>!!(metaSt()?.ok&&S.campaigns.some(c=>c.source==='meta'));
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
@@ -542,7 +620,7 @@ VIEWS.production=()=>{
 /* calendar */
 function calItems(clientId){
   const it=[];const f=x=>!clientId||x.clientId===clientId;
-  S.posts.filter(f).forEach(p=>p.date&&it.push({d:p.date,cls:'post',t:`${p.time?p.time+' ':''}${cname(p.clientId)}: ${p.title||p.caption||'Post'}`,act:ed('posts',p.id),kind:'Post',sub:(p.platforms||[]).join(', ')+' · '+p.status}));
+  S.posts.filter(f).forEach(p=>p.date&&it.push({d:p.date,cls:'post',t:`${p.time?p.time+' ':''}${cname(p.clientId)}: ${p.title||p.caption||'Post'}`,act:postAct(p),kind:'Post',sub:(p.platforms||[]).join(', ')+' · '+p.status}));
   S.events.filter(f).forEach(e=>{if(!e.date)return;const end=e.end&&e.end>e.date?e.end:e.date;for(let d=e.date;d<=end;d=addD(d,1))it.push({d,cls:e.type==='Shoot'?'shoot':e.type==='Away'?'away':'',t:`${e.time?e.time+' ':''}${e.title}`,act:ed('events',e.id),kind:e.type,sub:cname(e.clientId)})});
   S.videos.filter(f).forEach(v=>{if(v.due&&v.stage!=='Published')it.push({d:v.due,cls:'due',t:`Due: ${v.title}`,act:ed('videos',v.id),kind:'Video due',sub:cname(v.clientId)+' · '+v.stage});if(v.shoot&&!S.events.some(e=>e.type==='Shoot'&&e.date===v.shoot&&e.clientId===v.clientId))it.push({d:v.shoot,cls:'shoot',t:`Film: ${v.title}`,act:ed('videos',v.id),kind:'Shoot',sub:cname(v.clientId)})});
   S.clients.filter(f).forEach(c=>{const n=nextBill(c);if(n)it.push({d:n,cls:'pay',t:`${c.name} retainer ${money(c.monthly)}`,act:'go|client-'+c.id,kind:'Payment due',sub:c.name})});
@@ -559,16 +637,6 @@ VIEWS.calendar=()=>{
   <div class="legend" style="margin:-4px 0 12px"><span><i style="background:var(--blue)"></i>Post</span><span><i style="background:var(--warn)"></i>Shoot</span><span><i style="background:var(--bad)"></i>Video due</span><span><i style="background:var(--good)"></i>Payment</span><span><i style="background:var(--dim)"></i>Away</span></div>`+
   (V.calView==='month'?`<div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dh">${d}</div>`).join('')}${grid}</div>`:
   table([{l:'Date',f:e=>`<b>${fd(e.d)}</b> <span class="mut small">${pd(e.d).toLocaleDateString('en-US',{weekday:'short'})}</span>`},{l:'What',f:e=>`<span class="tag">${esc(e.kind)}</span>`},{l:'Details',f:e=>esc(e.t)},{l:'',f:e=>`<span class="mut small">${esc(e.sub||'')}</span>`}],list,{click:e=>e.act,empty:'Nothing on the calendar this month.'}))};
-
-/* social */
-VIEWS.social=()=>{
-  const rows=S.posts.filter(p=>!V.socClient||p.clientId===V.socClient);const k=TODAY.slice(0,7);
-  const pub=rows.filter(p=>p.status==='Published');const views=pub.reduce((s,p)=>s+num(p.views),0),eng=pub.reduce((s,p)=>s+num(p.likes)+num(p.comments)+num(p.shares)+num(p.saves),0);
-  const byPlat=PLAT.map(pl=>[pl,rows.filter(p=>(p.platforms||[]).includes(pl)).length]);
-  return head('Social media',`${rows.filter(p=>p.status==='Scheduled').length} scheduled · ${rows.filter(p=>p.status==='Published'&&(p.date||'').startsWith(k)).length} published this month`,newBtn('posts','Post'))+
-  `<div class="notice"><span>ⓘ</span><div><b>Posting is manual for now.</b> No Facebook, Instagram, TikTok, YouTube or Google account is connected, so "Scheduled" means planned here, not queued on the platform. Performance numbers are what you type in from each app's insights.</div></div>
-  <div class="filters"><select id="socc">${clientOpts(V.socClient)}</select><span class="sp1"></span><button class="btn sm" href="#calendar" data-act="go|calendar">Calendar view</button></div>
-  <div class="stat3" style="margin-bottom:16px"><div><span>Planned (not published)</span><b>${rows.filter(p=>p.status!=='Published').length}</b></div><div><span>Published</span><b>${pub.length}</b></div><div><span>Views (entered)</span><b>${views.toLocaleString()}</b></div><div><span>Engagements</span><b>${eng.toLocaleString()}</b></div>${byPlat.map(([p,n])=>`<div><span>${esc(p)}</span><b>${n}</b></div>`).join('')}</div>`+postTable(rows)};
 
 /* ads */
 const metaNotice=()=>{const m=metaSt(),n=S.campaigns.filter(c=>c.source==='meta').length,btn=`<button class="btn sm" data-act="metasync">Sync now</button>`;
@@ -682,21 +750,26 @@ VIEWS.portal=()=>{
   const shoots=S.events.filter(e=>e.clientId===c.id&&e.type==='Shoot'&&e.date>=TODAY).sort((a,b)=>a.date<b.date?-1:1);
   const posts=S.posts.filter(p=>p.clientId===c.id&&p.date>=addD(TODAY,-14)).sort((a,b)=>a.date<b.date?-1:1);
   const inv=S.invoices.filter(v=>v.clientId===c.id&&v.status!=='Draft'&&v.status!=='Void');const pays=S.payments.filter(p=>byId('invoices',p.invoiceId)?.clientId===c.id);
-  const files=S.files.filter(f=>f.clientId===c.id&&f.shared);const pkg=st.packages.find(p=>p.name===c.package);
+  const files=S.files.filter(f=>f.clientId===c.id&&f.shared&&!isPhoto(f));const pics=photosOf(c.id,1),needs=needsOf(c),left=needs.filter(n=>!n.done).length,ads=S.campaigns.filter(x=>x.clientId===c.id&&x.status!=='Planning'&&!x.demo),rep=inclOf(c).find(([a])=>/^report/i.test(a));const pkg=st.packages.find(p=>p.name===c.package);
   const vcard=(v,actions)=>{const u=safeUrl(v.fileUrl);const isBlob=u&&(/^sb:/.test(v.fileUrl||'')||/\.(mp4|mov|webm|m4v)(\?|$)/i.test(u));return `<section class="panel" style="margin-bottom:12px"><h3>${esc(v.title)}</h3><p class="mut small">${esc(v.format||'')} ${v.description?'· '+esc(v.description):''}</p>
     ${isBlob?`<video class="vid" id="pv-${esc(v.id)}" src="${esc(u)}" controls playsinline preload="metadata"></video>`:u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ Watch video</a>`:'<p class="mut">Video file coming soon.</p>'}
     ${(v.revisions||[]).map(r=>`<div class="rev">${r.t!=null?`<code>${fmtT(r.t)}</code>`:''}${esc(r.text)} <span class="mut small">· ${esc(r.by||'')}</span></div>`).join('')}
     ${actions?`<div class="row mt"><button class="btn good" data-act="approve|${v.id}">✓ Approve</button><button class="btn" data-act="revise|${v.id}">Request changes</button></div>`:''}</section>`};
-  return head(admin?'Client portal':`Hi ${esc(c.contact||c.name)}`,admin?'What your clients see':esc(c.name))+sw+
-  `<div class="portal"><section class="panel" style="margin-bottom:16px"><div class="cl">${logoEl(c,1)}<div><h2>${esc(c.name)}</h2><div class="big">${esc(c.package||'Your plan')}${num(c.monthly)?` · ${money(c.monthly)} a month`:''}</div>${pkg?`<div class="mut">${esc(pkg.inc)}</div>`:''}</div></div></section>
+  return head(admin?'Client portal':`Hi ${esc(c.contact?c.contact.split(' ')[0]:c.name)}`,admin?'What your clients see':esc(c.name))+sw+
+  `<div class="portal"><section class="panel" style="margin-bottom:16px"><div class="cl">${logoEl(c,1)}<div><h2>${esc(c.name)}</h2><div class="big">${esc(c.package||'Your plan')}${num(c.monthly)?` · ${money(c.monthly)} a month`:''}</div>${c.priceNote?`<div class="mut">${esc(c.priceNote)}</div>`:pkg?`<div class="mut">${esc(pkg.inc)}</div>`:''}</div></div></section>
   <h2 style="margin:6px 0 10px">Needs your OK (${pend.length})</h2>${pend.length?pend.map(v=>vcard(v,1)).join(''):'<div class="empty">Nothing waiting on you right now.</div>'}
-  <div class="grid g2 mt"><section class="panel"><h2>Next filming days</h2>${shoots.length?shoots.map(e=>`<div class="rev"><b>${fd(e.date)}</b> ${pd(e.date).toLocaleDateString('en-US',{weekday:'long'})}${e.time?' · '+esc(e.time):''}<div class="mut small">${esc(e.title)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="mut">No filming days booked yet.</p>'}</section>
-  <section class="panel"><h2>Posting schedule</h2>${posts.length?posts.slice(0,8).map(p=>`<div class="rev"><b>${fd(p.date)}</b> · ${esc((p.platforms||[]).join(', '))} ${stPill(p.status==='Published'?'Published':'Scheduled')}<div class="mut small">${esc(String(p.title||p.caption||'').slice(0,80))}</div></div>`).join(''):'<p class="mut">Nothing scheduled yet.</p>'}</section></div>
+  <div class="grid mt"><section class="panel"><h2>Next filming days</h2>${shoots.length?shoots.map(e=>`<div class="rev"><b>${fd(e.date)}</b> ${pd(e.date).toLocaleDateString('en-US',{weekday:'long'})}${e.time?' · '+esc(e.time):''}<div class="mut small">${esc(e.title)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="mut">No filming days booked yet.</p>'}</section>
+</div>
+  ${needs.length?`<section class="panel mt"><div class="ph"><h2>What ${esc(st.owner)} needs from you</h2><span class="mut small">${left?`${left} left`:'All set'}</span></div>${needsHtml(c)}<p class="src">Text any of this to ${esc(st.owner)}${st.phone?' at '+esc(st.phone):''}, or use the box at the bottom. Never send a password in writing.</p></section>`:''}
+  ${inclOf(c).length?`<section class="panel mt"><h2>What you get every month</h2>${inclHtml(c)}</section>`:''}
+  ${pics.length||inclOf(c).length?`<h2 style="margin:24px 0 10px">Photos (${pics.length})</h2>${pics.length?photoGrid(pics):'<div class="empty">Photos from your jobs will show up here.</div>'}`:''}
+  ${ads.length||inclOf(c).some(([a])=>/ads/i.test(a))?`<h2 style="margin:24px 0 10px">Your ads</h2>${ads.length?(()=>{const s=k=>ads.reduce((n,x)=>n+num(x[k]),0);const sp=s('spend'),ld=s('leads');return `<section class="panel"><div class="stat3"><div><span>Ad spend so far</span><b>${money(sp)}</b></div><div><span>Leads</span><b>${ld}</b></div><div><span>Cost per lead</span><b>${ld?money2(sp/ld):'—'}</b></div><div><span>Jobs booked</span><b>${s('jobs')}</b></div><div><span>Work booked</span><b>${money(s('revenue'))}</b></div></div>${ads.map(x=>`<div class="rev row"><span>${esc(x.name)}</span><span class="sp1"></span><span class="mut small">${num(x.leads)} leads</span>${stPill(x.status)}</div>`).join('')}</section>`})():'<div class="empty">Your leads, cost per lead and booked jobs show up here once the first ads are running.</div>'}`:''}
+  <h2 style="margin:24px 0 4px">Your social media</h2><p class="mut" style="margin:0 0 12px">Instagram, Facebook and Google${S.insights.some(i=>i.clientId===c.id)?', updated every morning':''}. ${esc(st.owner)} handles all posting.</p>${socialBlock(c.id,!admin)}
   <h2 style="margin:20px 0 10px">Finished videos (${done.length})</h2>${done.length?done.map(v=>vcard(v,0)).join(''):'<div class="empty">Finished videos will show up here.</div>'}
   <div class="grid g2 mt"><section class="panel"><h2>Invoices</h2>${inv.length?inv.map(v=>`<div class="rev row"><span><b>${esc(v.number)}</b> · ${fd(v.issued)}</span><span class="sp1"></span>${money2(invTotal(v))} ${stPill(invStatus(v))}</div>`).join(''):'<p class="mut">No invoices yet.</p>'}<p class="src">Online card payment arrives once Square is connected.</p>
    <h3 class="mt">Payment history</h3>${pays.length?pays.map(p=>`<div class="rev">${fd(p.date)} · ${money2(p.amount)}</div>`).join(''):'<p class="mut small">No payments yet.</p>'}</section>
   <section class="panel"><h2>Shared files</h2>${files.length?files.map(f=>`<div class="rev row"><span>${esc(f.name)}</span><span class="sp1"></span>${safeUrl(f.url)?`<a class="btn sm" href="${esc(f.url)}" target="_blank" rel="noopener">Open</a>`:''}</div>`).join(''):'<p class="mut">No files shared yet.</p>'}
-   <h3 class="mt">Reports</h3><p class="mut small">Your monthly report arrives at the start of each month.</p></section></div>
+   <h3 class="mt">Reports</h3><p class="mut small">${rep?`You get a report ${esc(rep[1].charAt(0).toLowerCase()+rep[1].slice(1))}.`:'Your monthly report arrives at the start of each month.'}</p></section></div>
   <section class="panel mt"><h2>Ask for something</h2><p class="mut">New video idea, a change, a question. It goes straight to ${esc(st.owner)}.</p><textarea id="preq" style="width:100%;min-height:90px;padding:10px;background:var(--p2);border:1px solid var(--line);border-radius:8px;font-size:16px;margin-top:8px" placeholder="What do you need?"></textarea><div class="row mt"><button class="btn pri" data-act="preq|${c.id}">Send request</button></div>
    <h3 class="mt">Contact ${esc(st.name)}</h3><p>${esc(st.owner)}${st.phone?' · '+esc(st.phone):''}${st.email?' · '+esc(st.email):''} · <a href="${esc(st.site)}">${esc(st.site.replace('https://',''))}</a></p></section></div>`};
 const fmtT=t=>`${Math.floor(t/60)}:${pad(Math.floor(t%60))}`;
@@ -720,6 +793,157 @@ VIEWS.settings=()=>{const st=set();
   <h2 class="mt" style="margin-bottom:10px">Data</h2><section class="panel"><p class="small" style="margin-top:0">Storage: <b>Supabase database (live)</b>. ${S.clients.length} clients, ${S.videos.length} videos, ${S.invoices.length} invoices.</p><div class="row"><button class="btn" data-act="export">Copy all data as JSON</button></div></section>`};
 const pkgRow=p=>`<div class="pkgrow"><input aria-label="Package name" class="pk-n" value="${esc(p.name)}"><select aria-label="Type" class="pk-t">${opt(['Monthly','One-time'],p.type)}</select><input aria-label="Price" class="pk-p" inputmode="decimal" value="${esc(p.price)}"><input aria-label="Includes" class="pk-i" value="${esc(p.inc||'')}"><button class="btn sm ghost" data-act="rmpkg">✕</button></div>`;
 
+
+/* ---------- social posting: Instagram / Facebook / Google Business ---------- */
+const AUTO_PLAT=['Instagram','Facebook','Google Business'];
+const PKEY={Instagram:'instagram',Facebook:'facebook','Google Business':'google'};
+const PSHORT={Instagram:'IG',Facebook:'FB','Google Business':'Google'};
+let SOC=[];
+async function loadSocial(){if(!admin||!sb)return;const {data,error}=await sb.rpc('social_accounts_list');if(error){SOC=null;V.socErr=error.message;return}SOC=data||[];V.socErr=''}
+const socFor=(cid,plat)=>(SOC||[]).find(a=>a.clientId===cid&&a.platform===PKEY[plat]);
+const mediaOf=p=>(Array.isArray(p.mediaList)&&p.mediaList.length?p.mediaList:[p.media]).filter(Boolean);
+const isVid=u=>/\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(u||'');
+const thumb=(m,cls='')=>{const u=safeUrl(m);if(!u)return `<div class="thumb ${cls} none">${m?'…':'Text only'}</div>`;return isVid(m)?`<video class="thumb ${cls}" src="${esc(u)}#t=0.5" muted playsinline preload="metadata"></video>`:`<img class="thumb ${cls}" src="${esc(u)}" alt="" loading="lazy">`};
+const postAct=p=>p.autoPublish?`compose|${p.id}`:ed('posts',p.id);
+const whenLbl=p=>{if(p.publishAt){const d=new Date(p.publishAt);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}return fd(p.date)+(p.time?' · '+p.time:'')};
+const linkChips=p=>Object.entries(p.links||{}).filter(([k,u])=>/^https:\/\//i.test(u)).map(([k,u])=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(PSHORT[k]||k)} ↗</a>`).join('');
+const nfmt=v=>v==null||v===''?'—':num(v).toLocaleString('en-US');
+
+/* the numbers block: used on the admin Social page (one client picked) and on the client's own page */
+function socialBlock(cid,forClient){
+  const ins=S.insights.filter(i=>i.clientId===cid);const I=k=>ins.find(i=>i.platform===k);
+  const ig=I('instagram'),fb=I('facebook'),gg=I('google');
+  const stat=(l,v)=>`<div><span>${esc(l)}</span><b>${nfmt(v)}</b></div>`;
+  const grow=x=>{const h=(x?.history||[]);if(h.length<2)return '';const a=h.find(y=>y.d>=addD(TODAY,-30))||h[0];const d=num(h[h.length-1].followers)-num(a.followers);return d?`<small class="${d>0?'up':'down'}">${d>0?'+':''}${d} since ${fd(a.d)}</small>`:''};
+  const card=(name,x,body,foot='')=>`<section class="panel acard"><div class="ah"><h3>${name}</h3>${x?.link?`<a class="chip" href="${esc(x.link)}" target="_blank" rel="noopener">Open ↗</a>`:''}</div>
+    ${x?(x.error&&!x.syncedAt?`<p class="mut small">Couldn't load numbers yet.</p>`:body+`<p class="src">${x.syncedAt?'Updated '+esc(ago(x.syncedAt)):''}${foot}${!forClient&&x.error?` · <span class="late">last refresh failed: ${esc(x.error)}</span>`:''}</p>`):`<p class="mut small">${forClient?'Your numbers show up here once this account is connected.':'Not linked yet, or not refreshed yet.'}</p>`}</section>`;
+  const cards=`<div class="grid g3 acards">
+   ${card('Instagram',ig,`<div class="big1">${nfmt(ig?.followers)}<span>followers</span></div>${grow(ig)}<div class="stat3">${stat('Views · 30 days',ig?.last30?.views)}${stat('Accounts reached',ig?.last30?.reach)}${stat('Profile visits',ig?.last30?.profileVisits)}${stat('Website taps',ig?.last30?.websiteTaps)}</div>`)}
+   ${card('Facebook',fb,`<div class="big1">${nfmt(fb?.followers)}<span>followers</span></div>${grow(fb)}<div class="stat3">${stat('Views · 30 days',fb?.last30?.views)}${stat('People reached',fb?.last30?.reach)}${stat('Engagements',fb?.last30?.engagements)}</div>`)}
+   ${card('Google Business Profile',gg,`<div class="big1">${gg?.reviews?.rating?num(gg.reviews.rating).toFixed(1)+' ★':'—'}<span>${gg?.reviews?.total!=null?nfmt(gg.reviews.total)+' reviews':'rating'}</span></div><div class="stat3">${stat('Calls · 30 days',gg?.last30?.calls)}${stat('Website clicks',gg?.last30?.websiteClicks)}${stat('Directions',gg?.last30?.directions)}${stat('Profile views',gg?.last30?.views)}</div>`,gg?.dataThrough?` · Google data runs a few days behind (through ${fd(gg.dataThrough)})`:'')}
+  </div>`;
+  const mine=S.posts.filter(p=>p.clientId===cid);
+  const up=mine.filter(p=>['Scheduled','Publishing'].includes(p.status)).sort((a,b)=>(a.publishAt||a.date)<(b.publishAt||b.date)?-1:1);
+  const pub=mine.filter(p=>['Published','Partly published'].includes(p.status)).sort((a,b)=>(a.publishedAt||a.date)<(b.publishedAt||b.date)?1:-1).slice(0,12);
+  const pcard=(p,done)=>`<article class="pcard"${forClient?'':` data-act="${esc(postAct(p))}" tabindex="0" role="button"`}>${thumb(mediaOf(p)[0])}${mediaOf(p).length>1?`<span class="multi">${mediaOf(p).length}</span>`:''}
+    <div class="pb"><div class="small mut">${esc(done?fd((p.publishedAt||p.date||'').slice(0,10)):whenLbl(p))}</div><div class="plats">${(p.platforms||[]).map(x=>`<span class="tag">${esc(PSHORT[x]||x)}</span>`).join('')}</div>
+    <p class="cap">${esc(String((p.captions&&p.captions.Instagram)||p.caption||p.title||'').slice(0,140))}</p>
+    ${done?`<div class="pstats">${p.views?`<span>${nfmt(p.views)} views</span>`:''}${p.likes?`<span>${nfmt(p.likes)} likes</span>`:''}${p.comments?`<span>${nfmt(p.comments)} comments</span>`:''}</div><div class="row">${linkChips(p)}</div>`:stPill(p.status==='Publishing'?'Publishing':'Scheduled')}</div></article>`;
+  const rv=gg?.reviews?.latest||[];
+  return cards+
+   `<h2 class="mt" style="margin-bottom:10px">Coming up (${up.length})</h2>${up.length?`<div class="pgrid">${up.slice(0,12).map(p=>pcard(p,0)).join('')}</div>`:'<div class="empty">Nothing scheduled right now.</div>'}
+   <h2 class="mt" style="margin-bottom:10px">Recently posted</h2>${pub.length?`<div class="pgrid">${pub.map(p=>pcard(p,1)).join('')}</div>`:'<div class="empty">Posts show up here once they go live.</div>'}
+   ${rv.length?`<h2 class="mt" style="margin-bottom:10px">Latest Google reviews</h2><section class="panel">${rv.map(r=>`<div class="rev"><b>${'★'.repeat(r.stars||0)}<span class="mut">${'★'.repeat(5-(r.stars||0))}</span></b> ${esc(r.name)} <span class="mut small">· ${esc(fd(String(r.at||'').slice(0,10)))}${r.replied?' · replied':''}</span>${r.text?`<div class="small" style="margin-top:4px">${esc(r.text)}</div>`:''}</div>`).join('')}</section>`:''}`}
+
+function accountsPanel(){
+  if(SOC===null)return `<div class="notice warn"><span>!</span><div><b>Auto-posting isn't switched on yet.</b> Run <code>supabase/social.sql</code> in Supabase and deploy the three social functions (steps in SOCIAL-SETUP.md). Until then posts here are plans only. <span class="mut small">(${esc(V.socErr||'')})</span></div></div>`;
+  const acc=SOC.filter(a=>['facebook','instagram','google'].includes(a.platform)),logins=SOC.filter(a=>/-login$/.test(a.platform));
+  const PN={facebook:'Facebook Page',instagram:'Instagram',google:'Google Business'};
+  return `<section class="panel" style="margin-bottom:16px"><div class="ph"><h2>Connected accounts</h2><span class="sp1"></span><button class="btn sm" data-act="connect|meta">Connect Facebook &amp; Instagram</button><button class="btn sm" data-act="connect|google">Connect Google</button></div>
+  ${acc.length?`<p class="mut small" style="margin:0 0 8px">Pick which client each account belongs to. Posting only goes to accounts linked to that post's client.</p>`+table([
+    {l:'Account',f:a=>`<div class="row" style="gap:8px;flex-wrap:nowrap">${a.picture&&/^https:/.test(a.picture)?`<img src="${esc(a.picture)}" alt="" style="width:28px;height:28px;border-radius:50%">`:''}<span><b>${esc(a.name||a.externalId)}</b>${a.username?` <span class="mut small">@${esc(a.username)}</span>`:''}</span></div>`},
+    {l:'Type',f:a=>`<span class="tag">${esc(PN[a.platform])}</span>`},
+    {l:'Client',f:a=>`<select data-sa="${esc(a.id)}" style="padding:6px;background:var(--p2);border:1px solid var(--line);border-radius:6px">${clientOpts(a.clientId||'','Not linked')}</select>`},
+    {l:'Status',f:a=>a.status==='error'?`<span class="late small" title="${esc(a.error||'')}">Error: ${esc(String(a.error||'').slice(0,70))}</span>`:a.clientId?stPill('Active'):'<span class="mut small">waiting for a client</span>'},
+    {l:'',f:a=>`<button class="btn sm ghost" data-act="sremove|${esc(a.id)}" title="Forget this account">✕</button>`}],acc,{}):`<div class="empty">No accounts connected. Get access to the client's Page and Instagram first (Meta Business Suite → request access), then click Connect and sign in with <b>your own</b> Facebook or Google login. You never need a client's password.</div>`}
+  ${logins.length?`<p class="src">Signed in as ${logins.map(l=>`${esc(l.name)} (${l.platform==='meta-login'?'Meta':'Google'}${l.tokenExpires?', reconnect by '+fd(String(l.tokenExpires).slice(0,10)):''})`).join(' · ')}${V.socSync?` · numbers refreshed ${esc(ago(V.socSync.at))}${V.socSync.ok===false?` <span class="late">with ${V.socSync.errors?.length||0} error(s)</span>`:''}`:''}</p>`:''}</section>`}
+
+VIEWS.social=()=>{
+  V.socSync=S.settings.find(x=>x.id==='socialSync');
+  const cid=V.socClient;const rows=S.posts.filter(p=>!cid||p.clientId===cid);const k=TODAY.slice(0,7);
+  const cm=V.connectMsg;V.connectMsg=null;
+  const msg=cm?(cm.err?`<div class="notice bad"><span>!</span><div><b>Connect ${cm.ok?'partly worked':'failed'}:</b> ${esc(cm.err)}</div></div>`:`<div class="notice"><span>●</span><div><b>${cm.ok==='google'?`Google connected: ${esc(cm.locations||0)} location(s) found.`:`Facebook connected: ${esc(cm.pages||0)} Page(s) and ${esc(cm.ig||0)} Instagram account(s) found.`}</b> Link each one to its client below.</div></div>`):'';
+  const fails=rows.filter(p=>['Failed','Partly published'].includes(p.status));
+  return head('Social media',`${rows.filter(p=>p.status==='Scheduled').length} scheduled · ${rows.filter(p=>p.status==='Published'&&(p.date||'').startsWith(k)).length} published this month`,`${SOC===null?'':`<button class="btn" data-act="ssync">Refresh numbers</button>`}<button class="btn pri" data-act="compose">+ New post</button>`)+
+  msg+accountsPanel()+
+  (fails.length?`<div class="notice bad"><span>!</span><div><b>${fails.length} post${fails.length>1?'s':''} didn't fully go out.</b> ${fails.slice(0,3).map(p=>`<a href="#social" data-act="compose|${esc(p.id)}">${esc(cname(p.clientId))} · ${esc(fd(p.date))}</a>`).join(' · ')}. Open it to see why and retry.</div></div>`:'')+
+  `<div class="filters"><select id="socc">${clientOpts(V.socClient)}</select><span class="sp1"></span><button class="btn sm" data-act="go|calendar">Calendar view</button></div>`+
+  (cid?socialBlock(cid,0)+`<h2 class="mt" style="margin-bottom:10px">Every post</h2>`:'')+postTable(rows)};
+
+/* ---------- composer ---------- */
+let COMP=null;
+function compose(id){
+  const o=id?JSON.parse(JSON.stringify(byId('posts',id)||{})):{};
+  const cid=o.clientId||V.socClient||(S.clients.find(c=>c.status==='Active')||S.clients[0]||{}).id||'';
+  COMP={...o,clientId:cid,platforms:o.platforms||AUTO_PLAT.filter(p=>socFor(cid,p)),mediaList:mediaOf(o),captions:o.captions||{},
+    mode:o.status==='Scheduled'?'schedule':o.id?'draft':'schedule'};
+  if(!o.id&&!o.hashtags)COMP.hashtags=byId('clients',cid)?.hashtags||'';
+  const dflt=new Date(Date.now()+864e5);COMP.date=o.publishAt?ds(new Date(o.publishAt)):o.date||ds(dflt);
+  COMP.time=o.publishAt?`${pad(new Date(o.publishAt).getHours())}:${pad(new Date(o.publishAt).getMinutes())}`:o.time||'18:00';
+  drawComp()}
+function compResults(){const r=COMP.remote||{};const t=(COMP.platforms||[]).filter(p=>AUTO_PLAT.includes(p));if(!COMP.id||!Object.keys(r).length)return '';
+  return `<div class="fld w"><label>What happened</label><div class="panel" style="padding:10px 12px">${t.map(p=>{const x=r[p]||{};return `<div class="rev"><b>${esc(p)}</b> · ${x.id?`<span class="up">posted</span>${x.link?` <a href="${esc(x.link)}" target="_blank" rel="noopener">view ↗</a>`:''}${x.note?` <span class="mut small">(${esc(x.note)})</span>`:''}`:x.pending?'<span class="mut">still processing, finishes on its own within ~5 min</span>':x.error?`<span class="late">${esc(x.error)}</span>`:'<span class="mut">not tried yet</span>'}</div>`}).join('')}</div></div>`}
+function drawComp(){const c=COMP;const locked=c.status==='Published'||c.status==='Publishing';
+  const cl=byId('clients',c.clientId);
+  const pl=AUTO_PLAT.map(p=>{const a=socFor(c.clientId,p);return `<label class="pchk"><input type="checkbox" value="${esc(p)}" ${c.platforms.includes(p)?'checked':''} ${locked?'disabled':''} data-cp> <b>${esc(p)}</b> <span class="small ${a?'mut':'late'}">${a?esc(a.username?'@'+a.username:a.name):'not linked'}</span></label>`}).join('');
+  const media=c.mediaList.map((m,i)=>`<div class="mitem">${thumb(m)}${locked?'':`<button class="btn sm ghost" data-act="cmrm|${i}" aria-label="Remove">✕</button>${i?`<button class="btn sm ghost l" data-act="cmup|${i}" aria-label="Move earlier">←</button>`:''}`}</div>`).join('');
+  const per=AUTO_PLAT.filter(p=>c.platforms.includes(p)).map(p=>`<div class="fld w"><label for="cc-${PKEY[p]}">${esc(p)} caption (blank = use the main caption${p==='Google Business'?', no hashtags':''})</label><textarea id="cc-${PKEY[p]}" data-pc="${esc(p)}" ${locked?'disabled':''}>${esc(c.captions[p]||'')}</textarea></div>`).join('');
+  const title=c.id?(locked?'Post':'Edit post'):'New post';
+  openDlg(title,`<form id="cfrm" class="mb" novalidate>
+   ${compResults()}
+   <div class="fld w"><label for="c-client">Client *</label><select id="c-client" ${locked?'disabled':''}>${clientOpts(c.clientId,'Pick a client')}</select></div>
+   <div class="fld w"><label>Post to</label><div class="pchks">${pl}</div></div>
+   <div class="fld w"><label>Photos / video ${c.platforms.includes('Instagram')?'(Instagram needs at least one; up to 10 for a swipe post)':''}</label><div class="mstrip">${media||'<span class="mut small">None yet</span>'}</div>
+     ${locked?'':`<input type="file" id="c-files" accept="image/jpeg,image/png,video/mp4,video/quicktime" multiple><span class="small mut" id="c-up-st">JPG/PNG photos or MP4/MOV video, 50 MB max each. Vertical 9:16 video posts as a Reel.</span>`}</div>
+   <div class="fld w"><label for="c-cap">Caption</label><textarea id="c-cap" style="min-height:120px" ${locked?'disabled':''}>${esc(c.caption||'')}</textarea><span class="small mut" id="c-cnt"></span></div>
+   <div class="fld w"><label for="c-tags">Hashtags (added on Instagram + Facebook)</label><textarea id="c-tags" style="min-height:56px" ${locked?'disabled':''}>${esc(c.hashtags||'')}</textarea></div>
+   <details class="fld w"${Object.values(c.captions).some(Boolean)?' open':''}><summary class="small mut" style="cursor:pointer">Different caption per platform</summary><div class="mb" style="padding:10px 0 0">${per||'<span class="mut small">Tick a platform first.</span>'}</div></details>
+   ${c.platforms.includes('Google Business')?`<div class="fld"><label for="c-gbtn">Google button</label><select id="c-gbtn" ${locked?'disabled':''}>${opt([['','No button'],['CALL','Call now'],['LEARN_MORE','Learn more'],['BOOK','Book'],['ORDER','Order online'],['SIGN_UP','Sign up']],c.gbpButton||'CALL')}</select></div>
+   <div class="fld"><label for="c-gurl">Button link (not needed for Call now)</label><input id="c-gurl" type="url" placeholder="https://" value="${esc(c.gbpUrl||cl?.website||'')}" ${locked?'disabled':''}></div>`:''}
+   <div class="fld w"><label>When</label><div class="seg">${[['schedule','Schedule'],['now','Post now'],['draft','Save as draft']].map(([k,l])=>`<label><input type="radio" name="cwhen" value="${k}" ${c.mode===k?'checked':''} ${locked?'disabled':''} data-cw> ${l}</label>`).join('')}</div></div>
+   ${c.mode!=='now'?`<div class="fld"><label for="c-date">Date</label><input id="c-date" type="date" value="${esc(c.date)}" ${locked?'disabled':''}></div><div class="fld"><label for="c-time">Time</label><input id="c-time" type="time" value="${esc(c.time)}" ${locked?'disabled':''}></div>`:''}
+   <div class="fld w"><label for="c-title">Internal title (only you see this)</label><input id="c-title" value="${esc(c.title||'')}" ${locked?'disabled':''}></div>
+   <div class="fld w" id="c-warn"></div></form>`,
+   `${c.id&&!locked?`<button class="btn bad" data-act="cdel">Delete</button>`:''}<span class="sp"></span>${['Failed','Partly published'].includes(c.status)?`<button class="btn" data-act="cretry">Retry now</button>`:''}<button class="btn" data-act="close">${locked?'Close':'Cancel'}</button>${locked?'':`<button class="btn pri" data-act="csave">${c.mode==='now'?'Post now':c.mode==='draft'?'Save draft':'Schedule'}</button>`}`);
+  compCount()}
+function compRead(){const c=COMP;if(!dlg.open||!dlg.querySelector('#cfrm'))return;const v=id=>dlg.querySelector('#'+id);
+  c.clientId=v('c-client')?.value||c.clientId;c.caption=v('c-cap')?.value??c.caption;c.hashtags=v('c-tags')?.value??c.hashtags;c.title=v('c-title')?.value??c.title;
+  if(v('c-date'))c.date=v('c-date').value;if(v('c-time'))c.time=v('c-time').value;
+  if(v('c-gbtn'))c.gbpButton=v('c-gbtn').value;if(v('c-gurl'))c.gbpUrl=v('c-gurl').value.trim();
+  dlg.querySelectorAll('[data-pc]').forEach(t=>c.captions[t.dataset.pc]=t.value);
+  c.platforms=[...dlg.querySelectorAll('[data-cp]:checked')].map(i=>i.value);
+  c.mode=dlg.querySelector('[data-cw]:checked')?.value||c.mode}
+function compIssues(){const c=COMP,w=[],stop=[];const m=c.mediaList;const vids=m.filter(isVid).length,pics=m.length-vids;
+  if(!c.clientId)stop.push('Pick a client.');if(!c.platforms.length)stop.push('Tick at least one platform.');
+  if(c.platforms.includes('Instagram')&&!m.length)stop.push('Instagram needs a photo or video.');
+  if(m.length>10)stop.push('10 photos/videos max.');
+  if(!String(c.caption||'').trim()&&!m.length)stop.push('Add a caption or media.');
+  const igLen=((c.captions.Instagram||c.caption||'')+'\n\n'+(c.captions.Instagram?'':c.hashtags||'')).length;if(c.platforms.includes('Instagram')&&igLen>2200)stop.push(`Instagram caption is ${igLen} characters (2,200 max).`);
+  if(c.platforms.includes('Instagram')&&((c.hashtags||'').match(/#/g)||[]).length>30)stop.push('Instagram allows 30 hashtags max.');
+  if(c.platforms.includes('Google Business')&&String(c.captions['Google Business']||c.caption||'').length>1500)stop.push('Google posts are 1,500 characters max.');
+  c.platforms.forEach(p=>{if(!socFor(c.clientId,p))w.push(`${p} isn't linked for ${cname(c.clientId)} yet, so that part will fail until you link it.`)});
+  if(c.platforms.includes('Google Business')&&vids&&!pics)w.push('Google posts can\'t include video. It will go to Google as text only. Add a photo to show one.');
+  if(c.platforms.includes('Facebook')&&vids&&m.length>1)w.push('Facebook will get the first video only (it can\'t mix several files with video).');
+  if(c.mode==='schedule'&&c.date&&c.time&&new Date(`${c.date}T${c.time}`)<new Date(Date.now()+60e3))stop.push('That time has already passed. Pick a later time or use Post now.');
+  if(c.mode==='schedule'&&(!c.date||!c.time))stop.push('Pick a date and time.');
+  return {w,stop}}
+function compCount(){const el=dlg.querySelector('#c-cnt');if(el)el.textContent=`${String(COMP.caption||'').length} characters`;
+  const wv=dlg.querySelector('#c-warn');if(!wv)return;const {w,stop}=compIssues();wv.innerHTML=[...stop.map(s=>`<div class="late small">• ${esc(s)}</div>`),...w.map(s=>`<div class="small" style="color:var(--warn)">• ${esc(s)}</div>`)].join('')}
+async function compSave(){compRead();const c=COMP;const {stop}=compIssues();if(stop.length){toast(stop[0],1);compCount();return}
+  const n={...c};delete n.mode;n.autoPublish=true;n.media=c.mediaList[0]||'';n.captions=Object.fromEntries(Object.entries(c.captions).filter(([k,v])=>String(v||'').trim()&&c.platforms.includes(k)));
+  if(c.mode==='schedule'){n.status='Scheduled';n.publishAt=new Date(`${c.date}T${c.time}`).toISOString()}
+  else if(c.mode==='draft'){n.status='Drafted';delete n.publishAt}
+  else{const d=new Date();n.date=ds(d);n.time=`${pad(d.getHours())}:${pad(d.getMinutes())}`;n.status='Drafted';n.publishAt=d.toISOString()}
+  if(c.mode!=='now'){n.date=c.date;n.time=c.time}
+  const isNew=!c.id;const saved=await put('posts',n);if(!saved)return;dlg.close();
+  logA(`${c.mode==='now'?'Posting':c.mode==='draft'?'Drafted':'Scheduled'} ${c.platforms.join(' + ')} post`,n.clientId);
+  if(c.mode==='now')await runPublish(saved.id);else toast(c.mode==='draft'?'Draft saved':`Scheduled for ${whenLbl(saved)}`)}
+async function runPublish(id){toast('Posting… this can take a minute for video.');
+  try{const {data,error}=await sb.functions.invoke('social-publish',{body:{postId:id}});let msg=data?.error||'';
+    if(error){try{msg=(await error.context?.json())?.error||error.message}catch(_){msg=error.message}}
+    await loadAll();if(msg){toast('Posting: '+msg,1);return}
+    if(data.status==='Published')toast(`Posted to ${data.done.join(', ')}`);
+    else if(data.status==='Publishing')toast('Instagram is still processing the video. It finishes on its own within ~5 minutes.');
+    else{toast(`${data.status}: ${Object.entries(data.failed||{}).map(([k,v])=>k+' – '+v).join('; ')}`,1)}}
+  catch(x){toast('Posting failed: '+x.message,1)}}
+async function compUpload(files){const st=dlg.querySelector('#c-up-st');compRead();if(!COMP.clientId){toast('Pick a client first',1);return}
+  for(const f of files){if(f.size>50*1024*1024){st.textContent=`${f.name} is over 50 MB. Export a smaller file (1080p H.264 is plenty for social).`;continue}
+    if(COMP.mediaList.length>=10){st.textContent='10 files max.';break}
+    st.textContent=`Uploading ${f.name}…`;const path=`${COMP.clientId}/social/${uid()}-${f.name.replace(/[^\w.-]+/g,'_')}`;
+    const {error}=await sb.storage.from('files').upload(path,f,{contentType:f.type||undefined});if(error){st.textContent='Upload failed: '+error.message;return}
+    const {data}=await sb.storage.from('files').createSignedUrl(path,60*60*6);if(data?.signedUrl)SIGNED[path]=data.signedUrl;COMP.mediaList.push('sb:'+path)}
+  drawComp()}
+
 /* ---------- main render ---------- */
 function render(){
   OBS.forEach(o=>o.disconnect());OBS=[];
@@ -741,6 +965,9 @@ function render(){
   wireBoard();
 }
 function renderNP(){const A=alerts();$('#np').innerHTML=`<div class="ph" style="padding:8px 0"><h2>Notifications</h2><button class="btn sm ghost" data-act="closenp">Close</button></div>${A.length?`<ul class="brief">${A.map(a=>`<li><span class="dot ${a.lv}">${ic(a.ic)}</span><div><b>${esc(a.t)}</b><small>${esc(a.s)}</small></div><a class="btn sm ghost" href="#${esc(a.go)}" data-act="closenp">Open</a></li>`).join('')}</ul>`:'<div class="empty">All clear.</div>'}<p class="src">Alerts are worked out live from your records. Email and text delivery aren't connected yet.</p>`}
+
+/* drop photos */
+['dragover','dragleave','drop'].forEach(k=>document.addEventListener(k,e=>{const d=e.target.closest?.('#phdrop');if(!d)return;e.preventDefault();d.classList.toggle('over',k==='dragover');if(k==='drop')photoUpload(d.dataset.cid,[...e.dataTransfer.files].filter(f=>/^image\//.test(f.type)||/\.hei[cf]$/i.test(f.name)))}));
 
 /* drag and drop */
 function wireBoard(){const b=document.getElementById('board');if(!b)return;const col=b.dataset.col,field=b.dataset.field;
@@ -768,7 +995,7 @@ function fieldHtml(f,v){const id='f-'+f.k;const val=v??f.def??'';const w=f.w?' w
   case 'invoice':return `<div class="fld${w}">${lab}<select id="${id}" required>${opt(S.invoices.filter(x=>invBal(x)>0||x.id===val).map(x=>[x.id,`${x.number} · ${cname(x.clientId)} · ${money2(invBal(x))} due`]),val,'Choose an invoice')}</select></div>`;
   case 'multi':return `<div class="fld${w}"><label>${esc(f.l)}</label><div class="checks" id="${id}">${f.o.map(o=>`<label><input type="checkbox" value="${esc(o)}"${(val||[]).includes(o)?' checked':''}> ${esc(o)}</label>`).join('')}</div></div>`;
   case 'check':return `<div class="fld${w}"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin-top:22px"><input type="checkbox" id="${id}"${val?' checked':''}> ${esc(f.l)}</label></div>`;
-  case 'asset':return `<div class="fld${w}">${lab}<div class="row"><input id="${id}" class="sp1" placeholder="https://… (Drive, Dropbox, WeTransfer, your site)" value="${esc(val)}">${assets?`<label class="btn sm" style="cursor:pointer">Upload<input type="file" hidden data-up="${id}" accept="${esc(f.accept||'')}"></label>`:''}</div><small class="src" id="${id}-st">${/^sb:/.test(val)?'Uploaded file':'Paste a link, or upload a file up to 50 MB'}</small></div>`;
+  case 'asset':return `<div class="fld${w}">${lab}<div class="row"><input id="${id}" class="sp1" placeholder="https://… (Drive, Dropbox, WeTransfer, your site)" value="${esc(val)}">${sb&&admin?`<label class="btn sm" style="cursor:pointer">Upload<input type="file" hidden data-up="${id}" accept="${esc(f.accept||'')}"></label>`:''}</div><small class="src" id="${id}-st">${/^sb:/.test(val)?'Uploaded file':'Paste a link, or upload a file up to 50 MB'}</small></div>`;
   case 'lines':{const L=(val&&val.length)?val:[{desc:'',qty:1,rate:''}];return `<div class="fld w"><label>Line items</label><div class="scroll"><table class="lines"><thead><tr><th>Description</th><th style="width:70px">Qty</th><th style="width:110px">Rate</th><th style="width:36px"></th></tr></thead><tbody id="lines">${L.map(lineRow).join('')}</tbody></table></div><div class="row"><button type="button" class="btn sm" data-act="addline">+ Line</button><span class="sp1"></span><b id="ltot"></b></div></div>`}
   case 'month':return `<div class="fld${w}">${lab}<input id="${id}" type="month" value="${esc(val)}" placeholder="YYYY-MM"></div>`;
   case 'num':return `<div class="fld${w}">${lab}<input id="${id}" inputmode="decimal" value="${esc(val)}"></div>`;
@@ -845,7 +1072,7 @@ document.addEventListener('click',async e=>{
   case 'close':dlg.close();break;
   case 'del':{if(p[0]==='clients'){const n=['videos','invoices','posts','campaigns','gbp','sites','files','notes','events'].reduce((s,c)=>s+S[c].filter(x=>x.clientId===p[1]).length,0);if(n){toast(`This client has ${n} linked record${n>1?'s':''}. Set their status to Former instead, or delete those first.`,1);break}}
     if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to delete';setTimeout(()=>{if(el.isConnected){el.dataset.sure='';el.textContent='Delete'}},3000);break}
-    const o=byId(p[0],p[1]);await del(p[0],p[1]);if(p[0]==='invoices')S.payments.filter(x=>x.invoiceId===p[1]).forEach(x=>del('payments',x.id));
+    const o=byId(p[0],p[1]);await del(p[0],p[1]);if(p[0]==='files'&&/^sb:[^/]+\/photos\//.test(o?.url||''))sb.storage.from('files').remove([o.url.slice(3)]);if(p[0]==='invoices')S.payments.filter(x=>x.invoiceId===p[1]).forEach(x=>del('payments',x.id));
     logA(`Deleted ${SCH[p[0]]?.title||p[0]}: ${o?.name||o?.title||o?.number||''}`,o?.clientId);dlg.close();toast('Deleted');if(p[0]==='clients')go('clients');break}
   case 'go':go(p.join('|'));break;
   case 'ctab':V.ctab=p[0];render();break;
@@ -861,6 +1088,10 @@ document.addEventListener('click',async e=>{
   case 'portalvid':{const v=byId('videos',p[0]);V.portalClient=v.clientId;dlg.close();go('portal');break}
   case 'report':V.repClient=p[0];go('reports');break;
   case 'pdf':makePdf();break;
+  case 'need':{const c=byId('clients',p[0]);const L=needsOf(c);L[+p[1]].done=!L[+p[1]].done;await put('clients',{...c,needs:L.map(x=>(x.done?'[x] ':'')+x.t).join('\n')});break}
+  case 'photo':{const f=byId('files',p[0]);const u=safeUrl(f?.url);if(!u)break;openDlg(esc(f.caption||'Photo'),`<div style="padding:16px"><img class="bigph" src="${esc(u)}" alt="${esc(f.caption||'')}"></div>`,`<span class="sp"></span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open full size</a>`);break}
+  case 'phshare':{const f=byId('files',p[0]);await put('files',{...f,shared:!f.shared});break}
+  case 'phall':{for(const f of photosOf(p[0]).filter(f=>!f.shared))await put('files',{...f,shared:true});toast('All photos are visible now');break}
   case 'done':{const n=byId('notes',p[0]);put('notes',{...n,done:!n.done});break}
   case 'approve':{if(!admin){const {error}=await sb.rpc('approve_video',{vid:p[0]});if(error){toast(error.message,1);break}await loadPortal();toast('Approved. Thank you!');break}
     const v=byId('videos',p[0]);await put('videos',{...v,stage:'Approved',approval:'Approved',approvedAt:new Date().toISOString()});logA(`Client approved: ${v.title}`,v.clientId);toast('Approved. Thank you!');break}
@@ -880,6 +1111,20 @@ document.addEventListener('click',async e=>{
     const pk=[...document.querySelectorAll('.pkgrow')].map(r=>({name:r.querySelector('.pk-n').value.trim(),type:r.querySelector('.pk-t').value,price:num(r.querySelector('.pk-p').value),inc:r.querySelector('.pk-i').value.trim()})).filter(x=>x.name);
     await put('settings',{...st,id:'agency',name:g('name')||DEF.name,owner:g('owner')||'Drew',email:g('email'),phone:g('phone'),site:g('site')||DEF.site,area:g('area'),invPrefix:g('invPrefix'),invNext:num(g('invNext'))||1,editors:g('editors').split(',').map(s=>s.trim()).filter(Boolean),packages:pk});toast('Settings saved');break}
   case 'export':{try{await navigator.clipboard.writeText(JSON.stringify(Object.fromEntries(COLS.map(c=>[c,S[c]])),null,1));toast('All data copied to clipboard')}catch(x){toast('Copy was blocked by the browser',1)}break}
+  case 'compose':compose(p[0]||'');break;
+  case 'csave':compSave();break;
+  case 'cretry':{compRead();dlg.close();await runPublish(COMP.id);break}
+  case 'cdel':{if(!confirm('Delete this post? It is only removed from the portal; anything already live stays live.'))break;await del('posts',COMP.id);dlg.close();toast('Post deleted');break}
+  case 'cmrm':{compRead();COMP.mediaList.splice(+p[0],1);drawComp();break}
+  case 'cmup':{compRead();const i=+p[0],m=COMP.mediaList;[m[i-1],m[i]]=[m[i],m[i-1]];drawComp();break}
+  case 'connect':{el.disabled=true;try{const {data,error}=await sb.functions.invoke('social-auth',{body:{provider:p[0],returnTo:location.origin}});let msg=data?.error||'';
+    if(error){try{msg=(await error.context?.json())?.error||error.message}catch(_){msg=error.message}}
+    if(msg||!data?.url){toast('Connect: '+(msg||'no link came back'),1);el.disabled=false;break}location.href=data.url}catch(x){toast('Connect failed: '+x.message,1);el.disabled=false}break}
+  case 'sremove':{const a=(SOC||[]).find(x=>x.id===p[0]);if(!confirm(`Forget ${a?.name||'this account'}? Scheduled posts for it will fail until you connect it again.`))break;const {error}=await sb.rpc('social_account_remove',{aid:p[0]});if(error){toast(error.message,1);break}await loadSocial();render();toast('Removed');break}
+  case 'ssync':{el.disabled=true;toast('Refreshing numbers…');try{const {data,error}=await sb.functions.invoke('social-sync',{body:{}});let msg=data?.error||'';
+    if(error){try{msg=(await error.context?.json())?.error||error.message}catch(_){msg=error.message}}
+    await loadAll();await loadSocial();render();if(msg)toast('Refresh: '+msg,1);else if(data.errors?.length)toast(`Refreshed ${data.accounts} account(s); ${data.errors.length} problem(s): ${data.errors[0]}`,1);else toast(`Refreshed ${data.accounts} account(s) and ${data.posts} post(s)`)}
+    catch(x){toast('Refresh failed: '+x.message,1)}finally{el.disabled=false}break}
   case 'metasync':{el.disabled=true;toast('Syncing with Meta…');try{const {data,error}=await sb.functions.invoke('meta-sync',{body:{}});
     let msg=data?.error||'';if(error){try{msg=(await error.context?.json())?.error||error.message}catch(_){msg=error.message}}
     await loadAll();if(msg||data?.ok===false)toast('Meta sync: '+(msg||metaSt()?.error||'some accounts failed'),1);else toast(`Synced ${data.campaigns} campaign${data.campaigns===1?'':'s'} from Meta`)}
@@ -908,6 +1153,14 @@ document.addEventListener('change',async e=>{const t=e.target;
     if(error){st.textContent='Upload failed: '+error.message;return}
     document.getElementById(t.dataset.up).value='sb:'+path;st.textContent=`Uploaded ${f.name} (${(f.size/1048576).toFixed(1)} MB)`;const nm=dlg.querySelector('#f-name');if(nm&&!nm.value)nm.value=f.name;
     const {data}=await sb.storage.from('files').createSignedUrl(path,60*60*6);if(data?.signedUrl)SIGNED[path]=data.signedUrl}});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset.ph){const L=[...t.files];t.value='';photoUpload(t.dataset.ph,L);return}if(t.id==='ph-share'){V.phShare=t.checked;return}
+  if(t.dataset.sa!==undefined){const {error}=await sb.rpc('social_account_assign',{aid:t.dataset.sa,cid:t.value});if(error){toast(error.message,1);return}const a=(SOC||[]).find(x=>x.id===t.dataset.sa);if(a)a.clientId=t.value||null;toast(t.value?`Linked to ${cname(t.value)}`:'Unlinked');render();return}
+  if(!COMP||!t.closest('#cfrm'))return;
+  if(t.id==='c-files'){await compUpload([...t.files]);return}
+  if(t.dataset.cp!==undefined||t.dataset.cw!==undefined||t.id==='c-client'){compRead();drawComp();return}
+  compRead();compCount()});
+document.addEventListener('input',e=>{if(COMP&&e.target.closest('#cfrm')){compRead();compCount()}});
 document.addEventListener('input',e=>{if(e.target.closest('#lines')||e.target.id==='f-discount'||e.target.id==='f-tax')updLines()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#frm')&&e.target.tagName==='INPUT'){e.preventDefault();saveForm()}
   if(e.key==='Enter'&&e.target.closest('.click')&&e.target.closest('[data-act]'))e.target.closest('[data-act]').click()});
