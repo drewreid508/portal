@@ -884,7 +884,7 @@ VIEWS.portal=()=>{
   ${inclOf(c).length?`<section class="panel mt"><h2>What you get every month</h2>${inclHtml(c)}</section>`:''}
   ${pics.length||inclOf(c).length?`<h2 style="margin:24px 0 10px">Photos (${pics.length})</h2>${pics.length?photoGrid(pics):'<div class="empty">Photos from your jobs will show up here.</div>'}`:''}
   ${ads.length||inclOf(c).some(([a])=>/ads/i.test(a))?`<h2 style="margin:24px 0 10px">Your ads</h2>${ads.length?(()=>{const s=k=>ads.reduce((n,x)=>n+num(x[k]),0);const sp=s('spend'),ld=s('leads');return `<section class="panel"><div class="stat3"><div><span>Ad spend so far</span><b>${money(sp)}</b></div><div><span>Leads</span><b>${ld}</b></div><div><span>Cost per lead</span><b>${ld?money2(sp/ld):'—'}</b></div><div><span>Jobs booked</span><b>${s('jobs')}</b></div><div><span>Work booked</span><b>${money(s('revenue'))}</b></div></div>${ads.map(x=>`<div class="rev row"><span>${esc(x.name)}</span><span class="sp1"></span><span class="mut small">${num(x.leads)} leads</span>${stPill(x.status)}</div>`).join('')}</section>`})():'<div class="empty">Your leads, cost per lead and booked jobs show up here once the first ads are running.</div>'}`:''}
-  <h2 style="margin:24px 0 4px">Your social media</h2><p class="mut" style="margin:0 0 12px">Instagram, Facebook and Google${S.insights.some(i=>i.clientId===c.id)?', updated every morning':''}. ${esc(st.owner)} handles all posting.</p>${socialBlock(c.id,!admin)}
+  <h2 style="margin:24px 0 4px">Your social media</h2><p class="mut" style="margin:0 0 12px">Instagram, Facebook and Google${S.insights.some(i=>i.clientId===c.id)?', updated every morning':''}. ${esc(st.owner)} handles all posting.</p>${socialBlock(c.id,!admin,1)}
   <h2 style="margin:20px 0 10px">Finished videos (${done.length})</h2>${done.length?done.map(v=>vcard(v,0)).join(''):'<div class="empty">Finished videos will show up here.</div>'}
   <div class="grid g2 mt">${hp?'':`<section class="panel"><h2>Invoices</h2>${inv.length?inv.map(v=>`<div class="rev row"><span><b>${esc(v.number)}</b> · ${fd(v.issued)}</span><span class="sp1"></span>${money2(invTotal(v))} ${stPill(invStatus(v))}</div>`).join(''):'<p class="mut">No invoices yet.</p>'}
    <h3 class="mt">Payment history</h3>${pays.length?pays.map(p=>`<div class="rev">${fd(p.date)} · ${money2(p.amount)}</div>`).join(''):'<p class="mut small">No payments yet.</p>'}</section>`}
@@ -936,7 +936,7 @@ const linkChips=p=>Object.entries(p.links||{}).filter(([k,u])=>/^https:\/\//i.te
 const nfmt=v=>v==null||v===''?'—':num(v).toLocaleString('en-US');
 
 /* the numbers block: used on the admin Social page (one client picked) and on the client's own page */
-function socialBlock(cid,forClient){
+function socialBlock(cid,forClient,prev){
   const ins=S.insights.filter(i=>i.clientId===cid);const I=k=>ins.find(i=>i.platform===k);
   const ig=I('instagram'),fb=I('facebook'),gg=I('google');
   const stat=(l,v)=>`<div><span>${esc(l)}</span><b>${nfmt(v)}</b></div>`;
@@ -951,8 +951,8 @@ function socialBlock(cid,forClient){
   const mine=S.posts.filter(p=>p.clientId===cid);
   const up=mine.filter(p=>['Scheduled','Publishing'].includes(p.status)).sort((a,b)=>(a.publishAt||a.date)<(b.publishAt||b.date)?-1:1);
   const pub=mine.filter(p=>['Published','Partly published'].includes(p.status)).sort((a,b)=>(a.publishedAt||a.date)<(b.publishedAt||b.date)?1:-1).slice(0,12);
-  const ask=forClient&&CONFIRM_POSTS.includes(cid);
-  const pcard=(p,done)=>`<article class="pcard"${forClient?'':` data-act="${esc(postAct(p))}" tabindex="0" role="button"`}>${ask&&isVid(mediaOf(p)[0])&&safeUrl(mediaOf(p)[0])?`<video class="thumb play" id="pp-${esc(p.id)}" src="${esc(safeUrl(mediaOf(p)[0]))}#t=0.5" controls playsinline preload="metadata"></video>`:thumb(mediaOf(p)[0])}${mediaOf(p).length>1?`<span class="multi">${mediaOf(p).length}</span>`:''}
+  const ask=(forClient||prev)&&CONFIRM_POSTS.includes(cid);
+  const pcard=(p,done)=>`<article class="pcard"${forClient||ask?'':` data-act="${esc(postAct(p))}" tabindex="0" role="button"`}>${ask&&isVid(mediaOf(p)[0])&&safeUrl(mediaOf(p)[0])?`<video class="thumb play" id="pp-${esc(p.id)}" src="${esc(safeUrl(mediaOf(p)[0]))}#t=0.5" controls playsinline preload="metadata"></video>`:thumb(mediaOf(p)[0])}${mediaOf(p).length>1?`<span class="multi">${mediaOf(p).length}</span>`:''}
     <div class="pb"><div class="small mut">${esc(done?fd((p.publishedAt||p.date||'').slice(0,10)):whenLbl(p))}</div><div class="plats">${(p.platforms||[]).map(x=>`<span class="tag">${esc(PSHORT[x]||x)}</span>`).join('')}</div>
     ${ask&&!done?`<p class="cap full">${esc((p.captions&&p.captions.Instagram)||p.caption||'')}</p>${p.captions?.Facebook?`<details class="small"><summary class="mut" style="cursor:pointer">Facebook caption</summary><p class="cap full" style="margin-top:6px">${esc(p.captions.Facebook)}</p></details>`:''}`:`<p class="cap">${esc(String((p.captions&&p.captions.Instagram)||p.caption||p.title||'').slice(0,140))}</p>`}
     ${done?`<div class="pstats">${p.views?`<span>${nfmt(p.views)} views</span>`:''}${p.likes?`<span>${nfmt(p.likes)} likes</span>`:''}${p.comments?`<span>${nfmt(p.comments)} comments</span>`:''}</div><div class="row">${linkChips(p)}</div>`:stPill(p.status==='Publishing'?'Publishing':'Scheduled')}${done||!CONFIRM_POSTS.includes(cid)?'':postOk(p)?'<span class="pill good">✓ Confirmed</span>':ask?`<button class="btn good" data-act="postok|${esc(p.id)}"${admin?' disabled title="Only the client can confirm"':''}>Confirm post</button>`:''}</div></article>`;
