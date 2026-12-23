@@ -159,7 +159,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pcard .multi{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px}
 .pcard .pb{padding:10px 12px;display:flex;flex-direction:column;gap:6px}.pcard .plats{display:flex;gap:4px;flex-wrap:wrap}
 .pcard .cap{margin:0;font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pcard .pb>.pill{align-self:flex-start}
+.pcard .pb>.pill{align-self:flex-start}.pcard .cap.full{display:block;white-space:pre-line;overflow:visible}.pcard .thumb.play{aspect-ratio:9/16;object-fit:contain;background:#000}.pcard .pb>.btn{margin-top:4px;min-height:44px;justify-content:center;text-align:center}
 .pcard .pstats{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.pcard .row{gap:6px}
 .thumb{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--p3)}
 .thumb.none{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px}
@@ -710,7 +710,7 @@ function clientView(id){
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${t===k?'on':''}" data-act="ctab|${k}">${l}</button>`).join('')}</div>${body}`}
 
 const vidTable=rows=>table([{l:'Video',f:v=>`<b>${esc(v.title)}</b><div class="mut small">${esc(cname(v.clientId))} · ${esc(v.format||'')}</div>`},{l:'Stage',f:v=>stPill(v.stage)},{l:'Shoot',f:v=>fd(v.shoot)},{l:'Due',f:v=>`<span class="${vidLate(v)?'late':''}">${fd(v.due)}</span>`},{l:'Editor',f:v=>esc(v.editor||'')}],rows.sort((a,b)=>STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage)),{click:v=>ed('videos',v.id),empty:'No videos yet.'});
-const postTable=rows=>table([{l:'Date',f:p=>`${fd(p.date)}${p.time?` <span class="mut small">${esc(p.time)}</span>`:''}`},{l:'Client',f:p=>esc(cname(p.clientId))},{l:'Platforms',f:p=>(p.platforms||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join(' ')},{l:'Post',f:p=>esc(String(p.title||p.caption||'').slice(0,80))},{l:'Status',f:p=>stPill(p.status)},{l:'Views',n:1,f:p=>p.views?num(p.views).toLocaleString():'—'}],rows.sort((a,b)=>a.date<b.date?-1:1),{click:p=>postAct(p),empty:'No posts planned yet.'});
+const postTable=rows=>table([{l:'Date',f:p=>`${fd(p.date)}${p.time?` <span class="mut small">${esc(p.time)}</span>`:''}`},{l:'Client',f:p=>esc(cname(p.clientId))},{l:'Platforms',f:p=>(p.platforms||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join(' ')},{l:'Post',f:p=>esc(String(p.title||p.caption||'').slice(0,80))},{l:'Status',f:p=>stPill(p.status)+(CONFIRM_POSTS.includes(p.clientId)&&p.status==='Scheduled'&&postOk(p)?' <span class="pill good">✓ Confirmed</span>':'')},{l:'Views',n:1,f:p=>p.views?num(p.views).toLocaleString():'—'}],rows.sort((a,b)=>a.date<b.date?-1:1),{click:p=>postAct(p),empty:'No posts planned yet.'});
 const invTable=rows=>table([{l:'Invoice',f:v=>`<b>${esc(v.number||'—')}</b><div class="mut small">${esc(v.kind||'')}${v.period?' · '+esc(ymLabel(v.period)):''}</div>`},{l:'Client',f:v=>esc(cname(v.clientId))},{l:'Issued',f:v=>fd(v.issued)},{l:'Due',f:v=>fd(v.due)},{l:'Status',f:v=>stPill(invStatus(v))},{l:'Total',n:1,f:v=>money2(invTotal(v))},{l:'Balance',n:1,f:v=>money2(invBal(v))}],rows.sort((a,b)=>(a.issued||'')<(b.issued||'')?1:-1),{click:v=>'inv|'+v.id,empty:'No invoices yet.'});
 const payTable=rows=>table([{l:'Date',f:p=>fd(p.date)},{l:'Invoice',f:p=>esc(byId('invoices',p.invoiceId)?.number||'—')},{l:'Client',f:p=>esc(cname(byId('invoices',p.invoiceId)?.clientId))},{l:'Method',f:p=>esc(p.method||'')},{l:'Source',f:p=>p.source==='square'?'<span class="pill good">Square (verified)</span>':'<span class="pill">Manual record</span>'},{l:'Amount',n:1,f:p=>money2(p.amount)}],rows.sort((a,b)=>a.date<b.date?1:-1),{click:p=>ed('payments',p.id),empty:'No payments recorded.'});
 const fileTable=rows=>table([{l:'File',f:f=>`<b>${esc(f.name)}</b><div class="mut small">${esc(f.folder||'')}</div>`},{l:'Client',f:f=>esc(cname(f.clientId))},{l:'Where',f:f=>/^sb:/.test(f.url||'')?'<span class="tag">Uploaded here</span>':'<span class="tag">External link</span>'},{l:'In portal',f:f=>f.shared?'<span class="pill good">Shared</span>':'<span class="pill">Private</span>'},{l:'',f:f=>safeUrl(f.url)?`<a class="btn sm" href="${esc(f.url)}" target="_blank" rel="noopener" data-stop="1">Open</a>`:''}],rows.sort((a,b)=>a.name.localeCompare(b.name)),{click:f=>ed('files',f.id),empty:'No files yet.'});
@@ -925,6 +925,11 @@ const socFor=(cid,plat)=>(SOC||[]).find(a=>a.clientId===cid&&a.platform===PKEY[p
 const mediaOf=p=>(Array.isArray(p.mediaList)&&p.mediaList.length?p.mediaList:[p.media]).filter(Boolean);
 const isVid=u=>/\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(u||'');
 const thumb=(m,cls='')=>{const u=safeUrl(m);if(!u)return `<div class="thumb ${cls} none">${m?'…':'Text only'}</div>`;return isVid(m)?`<video class="thumb ${cls}" src="${esc(u)}#t=0.5" muted playsinline preload="metadata"></video>`:`<img class="thumb ${cls}" src="${esc(u)}" alt="" loading="lazy">`};
+/* client confirms a post: saved as a client request, so no database change is needed */
+const CONFIRM_POSTS=['upstate-septic-pro'],PC_TAG='Post confirmed: ';
+const pcRef=p=>{const s=[p.date,p.time,p.caption,p.captions?.Instagram,p.captions?.Facebook,...mediaOf(p)].map(x=>x||'').join('\u0001');let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return p.id+'#'+h.toString(36)};
+const pcLocal=()=>{try{return JSON.parse(localStorage.getItem('508-postok')||'[]')}catch(e){return []}};
+const postOk=p=>pcLocal().includes(pcRef(p))&&!admin||S.notes.some(n=>n.clientId===p.clientId&&(n.text||'').startsWith(PC_TAG)&&n.text.endsWith('\nRef: '+pcRef(p)));
 const postAct=p=>p.autoPublish?`compose|${p.id}`:ed('posts',p.id);
 const whenLbl=p=>{if(p.publishAt){const d=new Date(p.publishAt);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}return fd(p.date)+(p.time?' · '+p.time:'')};
 const linkChips=p=>Object.entries(p.links||{}).filter(([k,u])=>/^https:\/\//i.test(u)).map(([k,u])=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(PSHORT[k]||k)} ↗</a>`).join('');
@@ -946,10 +951,11 @@ function socialBlock(cid,forClient){
   const mine=S.posts.filter(p=>p.clientId===cid);
   const up=mine.filter(p=>['Scheduled','Publishing'].includes(p.status)).sort((a,b)=>(a.publishAt||a.date)<(b.publishAt||b.date)?-1:1);
   const pub=mine.filter(p=>['Published','Partly published'].includes(p.status)).sort((a,b)=>(a.publishedAt||a.date)<(b.publishedAt||b.date)?1:-1).slice(0,12);
-  const pcard=(p,done)=>`<article class="pcard"${forClient?'':` data-act="${esc(postAct(p))}" tabindex="0" role="button"`}>${thumb(mediaOf(p)[0])}${mediaOf(p).length>1?`<span class="multi">${mediaOf(p).length}</span>`:''}
+  const ask=forClient&&CONFIRM_POSTS.includes(cid);
+  const pcard=(p,done)=>`<article class="pcard"${forClient?'':` data-act="${esc(postAct(p))}" tabindex="0" role="button"`}>${ask&&isVid(mediaOf(p)[0])&&safeUrl(mediaOf(p)[0])?`<video class="thumb play" id="pp-${esc(p.id)}" src="${esc(safeUrl(mediaOf(p)[0]))}#t=0.5" controls playsinline preload="metadata"></video>`:thumb(mediaOf(p)[0])}${mediaOf(p).length>1?`<span class="multi">${mediaOf(p).length}</span>`:''}
     <div class="pb"><div class="small mut">${esc(done?fd((p.publishedAt||p.date||'').slice(0,10)):whenLbl(p))}</div><div class="plats">${(p.platforms||[]).map(x=>`<span class="tag">${esc(PSHORT[x]||x)}</span>`).join('')}</div>
-    <p class="cap">${esc(String((p.captions&&p.captions.Instagram)||p.caption||p.title||'').slice(0,140))}</p>
-    ${done?`<div class="pstats">${p.views?`<span>${nfmt(p.views)} views</span>`:''}${p.likes?`<span>${nfmt(p.likes)} likes</span>`:''}${p.comments?`<span>${nfmt(p.comments)} comments</span>`:''}</div><div class="row">${linkChips(p)}</div>`:stPill(p.status==='Publishing'?'Publishing':'Scheduled')}</div></article>`;
+    ${ask&&!done?`<p class="cap full">${esc((p.captions&&p.captions.Instagram)||p.caption||'')}</p>${p.captions?.Facebook?`<details class="small"><summary class="mut" style="cursor:pointer">Facebook caption</summary><p class="cap full" style="margin-top:6px">${esc(p.captions.Facebook)}</p></details>`:''}`:`<p class="cap">${esc(String((p.captions&&p.captions.Instagram)||p.caption||p.title||'').slice(0,140))}</p>`}
+    ${done?`<div class="pstats">${p.views?`<span>${nfmt(p.views)} views</span>`:''}${p.likes?`<span>${nfmt(p.likes)} likes</span>`:''}${p.comments?`<span>${nfmt(p.comments)} comments</span>`:''}</div><div class="row">${linkChips(p)}</div>`:stPill(p.status==='Publishing'?'Publishing':'Scheduled')}${done||!CONFIRM_POSTS.includes(cid)?'':postOk(p)?'<span class="pill good">✓ Confirmed</span>':ask?`<button class="btn good" data-act="postok|${esc(p.id)}"${admin?' disabled title="Only the client can confirm"':''}>Confirm post</button>`:''}</div></article>`;
   const rv=gg?.reviews?.latest||[];
   return cards+
    `<h2 class="mt" style="margin-bottom:10px">Coming up (${up.length})</h2>${up.length?`<div class="pgrid">${up.slice(0,12).map(p=>pcard(p,0)).join('')}</div>`:'<div class="empty">Nothing scheduled right now.</div>'}
@@ -1224,6 +1230,10 @@ document.addEventListener('click',async e=>{
   case 'phshare':{const f=byId('files',p[0]);await put('files',{...f,shared:!f.shared});break}
   case 'phall':{for(const f of photosOf(p[0]).filter(f=>!f.shared))await put('files',{...f,shared:true});toast('All photos are visible now');break}
   case 'done':{const n=byId('notes',p[0]);put('notes',{...n,done:!n.done});break}
+  case 'postok':{const x=byId('posts',p[0]);if(!x||admin||postOk(x))break;el.disabled=true;const cap=String(x.captions?.Instagram||x.caption||'').replace(/\s+/g,' ').slice(0,120);
+    const {error}=await sb.rpc('submit_request',{note:PC_TAG+fd(x.date)+' · '+cap+(PROFILE?.full_name?'\nConfirmed by: '+PROFILE.full_name:'')+'\nRef: '+pcRef(x)});if(error){el.disabled=false;toast(error.message,1);break}
+    try{localStorage.setItem('508-postok',JSON.stringify([...pcLocal(),pcRef(x)].slice(-200)))}catch(e){}
+    el.outerHTML='<span class="pill good">✓ Confirmed</span>';toast('Confirmed. Thank you!');break}
   case 'approve':{if(!admin){const {error}=await sb.rpc('approve_video',{vid:p[0]});if(error){toast(error.message,1);break}await loadPortal();toast('Approved. Thank you!');break}
     const v=byId('videos',p[0]);await put('videos',{...v,stage:'Approved',approval:'Approved',approvedAt:new Date().toISOString()});logA(`Client approved: ${v.title}`,v.clientId);toast('Approved. Thank you!');break}
   case 'revise':{const v=byId('videos',p[0]);const ve=document.getElementById('pv-'+v.id);const t=ve&&ve.currentTime>0?ve.currentTime:null;if(ve)ve.pause();
